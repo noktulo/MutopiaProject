@@ -1,7 +1,7 @@
 \header{
-filename =	 "viola-part.ly"
-enteredby =	"Felix Braun"
-copyright =	 "Public Domain"
+  filename =	 "viola-part.ly"
+  enteredby =	"Felix Braun"
+  license =	 "CC0-1.0"
 }
 
 \version "2.16.0"
@@ -11,11 +11,11 @@ copyright =	 "Public Domain"
 \include "sntheader.ly"
 
 \header {
-	instrument = "Viola"
+  instrument = "Viola"
 }
 
 \score {
-	\violaStaff
-	\include "sntpart-paper.ly"
-	\include "sntmidi.ly"
+  \violaStaff
+  \include "sntpart-paper.ly"
+  \include "sntmidi.ly"
 }

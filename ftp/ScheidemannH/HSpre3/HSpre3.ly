@@ -10,16 +10,15 @@
   opus = "WV 31"
   source = "Baerenreiter"
   composer = "Heinrich Scheidemann (ca. 1595-1663)"
-  copyright = "Public Domain"
+  license = "CC0-1.0"
   mutopiatitle = "Praeambulum no.3 in d"
   mutopiacomposer = "ScheidemannH"
   mutopiaopus = "WV 31"
   mutopiainstrument = "Organ"
   style = "Renaissance"
-  copyright = "Public Domain"
   maintainer = "Tim Knigge"
   maintainerEmail = "tim@asset-control.com"
-  lastupdated = "2005/Jan/02"
+  lastupdated = "2005-01-02"
 
   footer = "Mutopia-2005/01/02-132"
   tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
@@ -59,7 +58,7 @@ soprano = \context Voice = "one"  \relative c' {
   r4 d'4 d c |
   bes4. a8 g4 f |
   e d d2~ | %15
-   d8[ cis16 d]  e8[ d]  cis[ b] cis4 |
+  d8[ cis16 d]  e8[ d]  cis[ b] cis4 |
   d1~ |
   d |
   d |
@@ -109,7 +108,7 @@ tenor = \context Voice = "three"  \relative c {
   c2 b |
   a4. b8 c4 b | %10
   a4. g8 f4 e |
-   d8[ e f g] a4 r4 |
+  d8[ e f g] a4 r4 |
   r4 g fis2 |
   g4. a8 bes4 a |
   g f e d | %15
@@ -151,25 +150,24 @@ bass = \context Voice = "four"  \relative c {
   <<
     \context PianoStaff <<
       \set PianoStaff.followVoice = ##t
-      \context Staff = "treble" << 
-        \global 
+      \context Staff = "treble" <<
+        \global
         \soprano
         \alto
-      >>	
+      >>
       \context Staff = "bass" <<
-        \global 
+        \global
         \tenor
-      >>   
+      >>
     >>
     \context Staff = "pedal" <<
-      \global 
+      \global
       \set Staff.minimumVerticalExtent = #'(-2 . 2)
       \bass
-    >>   
+    >>
   >>
   \midi {
     \tempo 4 = 90
   }
   \layout { linewidth = 19.0\cm }
 }
-

@@ -1,7 +1,7 @@
 \header{
-filename =	 "flauti-part.ly"
-enteredby =	"Felix Braun"
-copyright =	 "Public Domain"
+  filename =	 "flauti-part.ly"
+  enteredby =	"Felix Braun"
+  license =	 "CC0-1.0"
 }
 
 \version "2.16.0"
@@ -11,11 +11,11 @@ copyright =	 "Public Domain"
 \include "sntheader.ly"
 
 \header {
-	instrument = "Flauti"
+  instrument = "Flauti"
 }
 
 \score {
-	\flautiStaff
-	\include "sntpart-paper.ly"
-	\include "sntmidi.ly"
+  \flautiStaff
+  \include "sntpart-paper.ly"
+  \include "sntmidi.ly"
 }

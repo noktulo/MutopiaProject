@@ -1,10 +1,10 @@
-\version "2.18.2"
+\version "2.24.0"
 
 %--------Definitions for Chopin Ballade 1
 staffUp = \change Staff = "upper"
 staffDown = \change Staff = "lower"
 mBreak = {
-  \break 
+  \break
 }
 mNoBreak = {
   \noBreak
@@ -13,21 +13,21 @@ mNoBreak = {
 global = { \key g \minor }
 
 myTitles = \markup {
-       \override #'(baseline-skip . 1)
-       \column {
-         \override #'(baseline-skip . 1)
-       \column {
-         \fill-line {
-           \huge \larger \larger \bold
-           \fromproperty #'header:title
-         }
-       \fill-line {
-         \fromproperty #'header:dedication
-         \fromproperty #'header:composer
-       }
+  \override #'(baseline-skip . 1)
+  \column {
+    \override #'(baseline-skip . 1)
+    \column {
+      \fill-line {
+        \huge \larger \larger \bold
+        \fromproperty #'header:title
       }
-     }
+      \fill-line {
+        \fromproperty #'header:dedication
+        \fromproperty #'header:composer
+      }
     }
+  }
+}
 
 hideF = \tweak #'stencil ##f \f
 hideP = \tweak #'stencil ##f \p
@@ -49,7 +49,7 @@ hideTempo = \set Score.tempoHideNote = ##t
 %-----------"Hairpins with added text"
 %----------- author = "Janek Warchoł and unknown author"
 hairpinWithText =
-#(define-music-function (parser location text horiz-align vert-align)
+#(define-music-function (text horiz-align vert-align)
    (markup? number-or-string? number?)
    #{
      \once \override Hairpin.height = #(if (> 1 (abs vert-align)) 1.1 0.6666)
@@ -102,16 +102,19 @@ hairpinWithText =
 
           (ly:grob-set-property! grob 'Y-offset 0)
           (ly:grob-set-property! grob 'stencil
-            (ly:stencil-translate-axis
-             new-stencil
-             x-shift X))))
+                                 (ly:stencil-translate-axis
+                                  new-stencil
+                                  x-shift X))))
    #})
 
 lentoLegend = \markup \huge \right-align \bold \raise #1.5 "Lento."
 moderatoLegend = \markup \center-align \huge \bold "         Moderato."
-menoMossoLegend = \markup { \override #'(baseline-skip . 2.0) 
-  \left-column { \huge \bold "Meno mosso."
-  \italic \large "              sotto voce" }
+menoMossoLegend = \markup {
+  \override #'(baseline-skip . 2.0)
+  \left-column {
+    \huge \bold "Meno mosso."
+    \italic \large "              sotto voce"
+  }
 }
 prestoConFuoco = \markup \huge \bold \center-align "Presto con fuoco."
 fPesante = \markup \concat { \dynamic "f" \italic \larger "  pesante" }
@@ -132,9 +135,9 @@ agitato = \markup \italic \larger \raise #2.5 "agitato"
 leggiero = \markup \italic \larger "leggiero"
 conForza = \markup \italic \larger \whiteout "   con forza"
 pPesante = \markup { \whiteout { \dynamic "p" \italic \smaller "(pesante)" } }
-fzSforzato = \markup { \whiteout { \dynamic "fz" \raise #0.4 \musicglyph #"scripts.sforzato" } }
-fzSforzatoHi = \markup { \whiteout { \dynamic "fz" \raise #0.9 \musicglyph #"scripts.sforzato" } }
-sfSforzato = \markup { \whiteout \dynamic "sf" \raise #0.4 \musicglyph #"scripts.sforzato"  }
+fzSforzato = \markup { \whiteout { \dynamic "fz" \raise #0.4 \musicglyph "scripts.sforzato" } }
+fzSforzatoHi = \markup { \whiteout { \dynamic "fz" \raise #0.9 \musicglyph "scripts.sforzato" } }
+sfSforzato = \markup { \whiteout \dynamic "sf" \raise #0.4 \musicglyph "scripts.sforzato"  }
 crescTxt = \markup \italic \larger "cresc."
 crescTiny = \markup \italic \small \rotate #5.0  "cresc."
 crescTinyB = \markup \italic \small \rotate #4.0  "cresc."
@@ -164,74 +167,74 @@ crescTwo = \markup \center-align \italic \larger "cresc.  "
 pocoRiten = \markup \italic \larger "poco riten."
 piuAnimato = \markup \italic \larger "più animato"
 tenTxt = \markup { \center-align  \italic "  ten." }
-sharpPrall = \markup \override #'(baseline-skip . 1.7) \center-column { \teeny \musicglyph #"accidentals.sharp" \musicglyph #"scripts.prall" }
-sharpTxt = \markup \fontsize #-1.0 \musicglyph #"accidentals.sharp"
-flatTxt = \markup \fontsize #-1.0 \musicglyph #"accidentals.flat"
-naturalTxt = \markup \fontsize #-1.0 \musicglyph #"accidentals.natural"
-bassClefTxt = \markup \musicglyph #"clefs.F_change"
+sharpPrall = \markup \override #'(baseline-skip . 1.7) \center-column { \teeny \musicglyph "accidentals.sharp" \musicglyph "scripts.prall" }
+sharpTxt = \markup \fontsize #-1.0 \musicglyph "accidentals.sharp"
+flatTxt = \markup \fontsize #-1.0 \musicglyph "accidentals.flat"
+naturalTxt = \markup \fontsize #-1.0 \musicglyph "accidentals.natural"
+bassClefTxt = \markup \musicglyph "clefs.F_change"
 
 ritenSpanner = {
-  \override TextSpanner #'(bound-details left text) = \markup { \italic "ritenuto    " }
-  \override TextSpanner #'(bound-details left-broken text) = ##f
-  \override TextSpanner #'(bound-details left stencil-align-dir-y) = #CENTER
+  \override TextSpanner.bound-details.left.text = \markup { \italic "ritenuto    " }
+  \override TextSpanner.bound-details.left-broken.text = ##f
+  \override TextSpanner.bound-details.left.stencil-align-dir-y = #CENTER
   \override TextSpanner.dash-fraction = #0.04
   \override TextSpanner.dash-period = #14.0
   \override TextSpanner.thickness = 2.1
   \override TextSpanner.avoid-slur = #'inside
   \override TextSpanner.outside-staff-priority = ##f
   \override TextSpanner.staff-padding = 3.0
-  \override TextSpanner #'bound-details #'right #'padding = #4.0
-  \override TextSpanner #'bound-details #'right-broken #'padding = #0.5
+  \override TextSpanner.bound-details.right.padding = #4.0
+  \override TextSpanner.bound-details.right-broken.padding = #0.5
 }
 menoFSpanner = {
-  \override TextSpanner #'(bound-details left text) = \markup { \italic "poco    a    poco    meno  " \dynamic "f" "    " }
-  \override TextSpanner #'(bound-details left-broken text) = ##f
+  \override TextSpanner.bound-details.left.text = \markup { \italic "poco    a    poco    meno  " \dynamic "f" "    " }
+  \override TextSpanner.bound-details.left-broken.text = ##f
   \override TextSpanner.staff-padding = 5.5
 }
 nullSpanner = {
-  \override TextSpanner #'(bound-details left text) = \markup { " " }
+  \override TextSpanner.bound-details.left.text = \markup { " " }
   \override TextSpanner.staff-padding = 3.9
 }
 piuPianoSpanner = {
-  \override TextSpanner #'(bound-details left text) = \markup { \italic "  sempre    più " \dynamic "p" "   " }
-  \override TextSpanner #'(bound-details left-broken text) = ##f
+  \override TextSpanner.bound-details.left.text = \markup { \italic "  sempre    più " \dynamic "p" "   " }
+  \override TextSpanner.bound-details.left-broken.text = ##f
 }
 calandoSpanner = {
-  \override TextSpanner #'(bound-details left text) = \markup \center-align { \italic "     calando  " }
-  \override TextSpanner #'(bound-details left-broken text) = ##f
+  \override TextSpanner.bound-details.left.text = \markup \center-align { \italic "     calando  " }
+  \override TextSpanner.bound-details.left-broken.text = ##f
   \override TextSpanner.staff-padding = 3.1
 }
 piuDimSpanner = {
-  \override TextSpanner #'(bound-details left text) = \markup { \whiteout \italic "  più  dimin.   e riten.  " }
-  \override TextSpanner #'(bound-details left-broken text) = ##f
+  \override TextSpanner.bound-details.left.text = \markup { \whiteout \italic "  più  dimin.   e riten.  " }
+  \override TextSpanner.bound-details.left-broken.text = ##f
   \override TextSpanner.staff-padding = 0.0
-  \override TextSpanner #'(bound-details left stencil-align-dir-y) = #CENTER
+  \override TextSpanner.bound-details.left.stencil-align-dir-y = #CENTER
   \override TextSpanner.dash-fraction = #0.04
   \override TextSpanner.dash-period = #8.0
   \override TextSpanner.thickness = 2.1
 }
 semprePiuPSpanner = {
-  \override TextSpanner #'(bound-details left text) = \markup { \italic "sempre più " \dynamic "p" "  " }
-  \override TextSpanner #'(bound-details left-broken text) = ##f
+  \override TextSpanner.bound-details.left.text = \markup { \italic "sempre più " \dynamic "p" "  " }
+  \override TextSpanner.bound-details.left-broken.text = ##f
   \override TextSpanner.dash-period = #14.0
   \override TextSpanner.dash-fraction = #0.04
   \override TextSpanner.dash-period = #8.0
-  \override TextSpanner #'(bound-details left stencil-align-dir-y) = #CENTER
+  \override TextSpanner.bound-details.left.stencil-align-dir-y = #CENTER
   \override TextSpanner.thickness = 2.1
   \override TextSpanner.staff-padding = 0.0
-  \once \override TextSpanner #'direction = #DOWN
+  \once \override TextSpanner.direction = #DOWN
   \once \override TextSpanner.extra-offset = #'( 0.4 . -1 )
 }
 eRallSpanner = {
-  \override TextSpanner #'(bound-details left text) = \markup { \italic "e  rall. " }
-  \override TextSpanner #'(bound-details left-broken text) = ##f
-  \once \override TextSpanner #'direction = #DOWN
+  \override TextSpanner.bound-details.left.text = \markup { \italic "e  rall. " }
+  \override TextSpanner.bound-details.left-broken.text = ##f
+  \once \override TextSpanner.direction = #DOWN
   \once \override TextSpanner.extra-offset = #'( 0 . -1 )
 }
 sempreCrescSpanner = {
-  \override TextSpanner #'(bound-details left text) = \markup { \italic "sempre cresc." }
-  \override TextSpanner #'(bound-details left-broken text) = ##f
-  \override TextSpanner #'(bound-details left stencil-align-dir-y) = #CENTER
+  \override TextSpanner.bound-details.left.text = \markup { \italic "sempre cresc." }
+  \override TextSpanner.bound-details.left-broken.text = ##f
+  \override TextSpanner.bound-details.left.stencil-align-dir-y = #CENTER
   \override TextSpanner.dash-period = #14.0
   \override TextSpanner.dash-fraction = #0.04
   \override TextSpanner.dash-period = #8.0
@@ -240,15 +243,15 @@ sempreCrescSpanner = {
   \once \override TextSpanner.extra-offset = #'(0 . -2.8)
 }
 semprePiuCrescSpanner = {
-  \override TextSpanner #'(bound-details left text) = \markup { \italic "sempre più cresc.   " }
-  \override TextSpanner #'(bound-details left-broken text) = ##f
+  \override TextSpanner.bound-details.left.text = \markup { \italic "sempre più cresc.   " }
+  \override TextSpanner.bound-details.left-broken.text = ##f
   \once \override TextSpanner.outside-staff-priority = ##f
   \once \override TextSpanner.padding = 0.0
   \once \alterBroken extra-offset #'((0 . -3.4) (0 . -2.7)) TextSpanner
 }
 dimPiuRallentSpanner = {
-  \override TextSpanner #'(bound-details left text) = \markup { \italic \larger "dim. e più rallent.    " }
-  \override TextSpanner #'(bound-details left-broken text) = ##f
+  \override TextSpanner.bound-details.left.text = \markup { \italic \larger "dim. e più rallent.    " }
+  \override TextSpanner.bound-details.left-broken.text = ##f
   \override TextSpanner.dash-period = #14.0
   \override TextSpanner.dash-fraction = #0.04
   \override TextSpanner.dash-period = #8.0
@@ -256,28 +259,28 @@ dimPiuRallentSpanner = {
   \once \override TextSpanner.extra-offset = #'( 0.3 . -1.4 )
 }
 sforzatoSpanner = {
-  \override TextSpanner #'(bound-details left text) = \markup { \concat { \dynamic "sf" \raise #0.4 \musicglyph #"scripts.sforzato" "  " } }
-  \override TextSpanner #'(bound-details left-broken text) = ##f
+  \override TextSpanner.bound-details.left.text = \markup { \concat { \dynamic "sf" \raise #0.4 \musicglyph "scripts.sforzato" "  " } }
+  \override TextSpanner.bound-details.left-broken.text = ##f
   \override TextSpanner.dash-period = #14.0
   \override TextSpanner.dash-fraction = #0.04
   \override TextSpanner.dash-period = #8.0
   \once \override TextSpanner.extra-offset = #'( -1.9 . 0.7 )
 }
 pocoRitenSpanner = {
-  \override TextSpanner #'(bound-details left text) = \markup { \italic \larger \whiteout "poco riten.  " }
-  \override TextSpanner #'(bound-details right text) = \accelerando
-  \override TextSpanner #'(bound-details right stencil-align-dir-y) = #CENTER
-  \override TextSpanner #'(bound-details left-broken text) = ##f
+  \override TextSpanner.bound-details.left.text = \markup { \italic \larger \whiteout "poco riten.  " }
+  \override TextSpanner.bound-details.right.text = \accelerando
+  \override TextSpanner.bound-details.right.stencil-align-dir-y = #CENTER
+  \override TextSpanner.bound-details.left-broken.text = ##f
   \override TextSpanner.outside-staff-priority = ##f
   \override TextSpanner.staff-padding = 2.9
 }
 ppSpanner = {
   \override TextSpanner.staff-padding = 0.2
-  \override TextSpanner #'(bound-details left text) = ##f
-  \override TextSpanner #'(bound-details right text) = \markup { " " \dynamic "pp" }
+  \override TextSpanner.bound-details.left.text = ##f
+  \override TextSpanner.bound-details.right.text = \markup { " " \dynamic "pp" }
   \override TextSpanner.avoid-slur = #'inside
   \override TextSpanner.outside-staff-priority = ##f
-  \override TextSpanner #'(bound-details right stencil-align-dir-y) = #UP
+  \override TextSpanner.bound-details.right.stencil-align-dir-y = #UP
   \once \override TextSpanner.extra-offset = #'(-1 . 0.4 )
 }
 setDynTxtSpanStyle = {
@@ -287,8 +290,8 @@ setDynTxtSpanStyle = {
   \override DynamicTextSpanner.thickness = 2.1
 }
 
-setRestDirDown = \override Rest #'direction = #down
-setRestDirUp = \override Rest #'direction = #up
+setRestDirDown = \override Rest.direction = #down
+setRestDirUp = \override Rest.direction = #up
 doubleSlursOn = \set doubleSlurs = ##t
 doubleSlursOff = \set doubleSlurs = ##f
 connectArpeggio = \set Staff.connectArpeggios = ##t
@@ -319,8 +322,8 @@ subdivideBeamTwo = {
 hideTupletNumber = \override TupletNumber.transparent = ##t
 hideTupletBracket = \override TupletBracket.bracket-visibility = ##f
 onceHideTuplet = {
-            \once \hideTupletBracket
-            \once \hideTupletNumber
+  \once \hideTupletBracket
+  \once \hideTupletNumber
 }
 
 
@@ -342,15 +345,15 @@ alignBeamSix = \once \override Beam.positions = #'(-2.5 . -2.5)
 alignBeamSep = \once \override Beam.positions = #'( 1.8 . -0.6)
 alignBeamOct = \once \override Beam.positions = #'( 4.2 . 2.2)
 
-moveNoteOne = \once \override NoteColumn #'force-hshift = #0.8
-moveNoteTwo = \once \override NoteColumn #'force-hshift = #1.5
-moveNoteTre = \once \override NoteColumn #'force-hshift = #-0.7
-moveNoteQtr = \once \override NoteColumn #'force-hshift = #2.0
-moveNoteCin = \once \override NoteColumn #'force-hshift = #-0.1
-moveNoteSix = \once \override NoteColumn #'force-hshift = #0.3
-moveNoteSep = \once \override NoteColumn #'force-hshift = #1.3
-moveNoteOct = \once \override NoteColumn #'force-hshift = #-3
-moveNoteNov = \once \override NoteColumn #'force-hshift = #0.4
+moveNoteOne = \once \override NoteColumn.force-hshift = #0.8
+moveNoteTwo = \once \override NoteColumn.force-hshift = #1.5
+moveNoteTre = \once \override NoteColumn.force-hshift = #-0.7
+moveNoteQtr = \once \override NoteColumn.force-hshift = #2.0
+moveNoteCin = \once \override NoteColumn.force-hshift = #-0.1
+moveNoteSix = \once \override NoteColumn.force-hshift = #0.3
+moveNoteSep = \once \override NoteColumn.force-hshift = #1.3
+moveNoteOct = \once \override NoteColumn.force-hshift = #-3
+moveNoteNov = \once \override NoteColumn.force-hshift = #0.4
 
 
 shortStemOne = \once \override Stem.length-fraction = #(magstep -4)
@@ -366,24 +369,28 @@ hideAccidental = \once \override Voice.Accidental.stencil = ##f
 
 halfNotehead = {
   \once \override NoteHead.stencil = #ly:text-interface::print
-  \once \override NoteHead.text = \markup \musicglyph #"noteheads.s2"
+  \once \override NoteHead.text = \markup \musicglyph "noteheads.s2"
 }
 smallNotehead = \once \override NoteHead.font-size = #-3
 
 dynLeft = { \once \override DynamicText.self-alignment-X = 2.5 }
 
 shpSlurA = \shape #'((-0.3 . -0.4) (0 . 0) (0 . 0) (0 . 0)) Slur
-shpSlurB = { \shape #'((-0.7 . 2.9) (3 . -0.5) (-1 . 0) (0.5 . 0.5)) PhrasingSlur
-             \shape #'((-0.4 . 0.2) (1.0 . 1.0) (-0.8 . 1.1) (0 . 0)) Slur }
+shpSlurB = {
+  \shape #'((-0.7 . 2.9) (3 . -0.5) (-1 . 0) (0.5 . 0.5)) PhrasingSlur
+  \shape #'((-0.4 . 0.2) (1.0 . 1.0) (-0.8 . 1.1) (0 . 0)) Slur
+}
 shpSlurC = \shape #'((-0.6 . -0.9) (3 . 2.0) (0 . -0.5) (-0.7 . -1.6)) PhrasingSlur
 shpSlurD = \shape #'(( 0.3 . 1.0) (0.5 . 1.7) (-0.5 . 0.5) (0.1 . 0.9)) Slur
-shpSlurE = \shape #'( ((-0.3 . 0.4) (1 . -0.4) (0 . 1) (0 . 1.6)) 
+shpSlurE = \shape #'( ((-0.3 . 0.4) (1 . -0.4) (0 . 1) (0 . 1.6))
                       ((-0.9 . 1.4) (0 . 1.2) (1 . 1.0) (0.5 . -1.6)) )PhrasingSlur
 shpSlurF = \shape #'(( 0.3 . 0.8) (0.5 . 1.3) (-0.5 . 1.3) (0 . 0.8)) Tie
 shpSlurG = \shape #'((0 . -1.0) (0 . 0) (-2.0 . 2.0) (0 . 0.5)) PhrasingSlur
-shpSlurH = {  \shape #'((-1.2 . 0) (-0.5 . -0.4) (0.6 . -0.2) (0.7 . 0)) Tie
-              \shape #'( ((0 . 3) (0 . 3.5) (-1.0 . 5.5) (0.7 . 5.8)) 
-                         ((0 . 3) (0 . 3) (0.5 . 2.6) (0.5 . 2.4)) ) PhrasingSlur }
+shpSlurH = {
+  \shape #'((-1.2 . 0) (-0.5 . -0.4) (0.6 . -0.2) (0.7 . 0)) Tie
+  \shape #'( ((0 . 3) (0 . 3.5) (-1.0 . 5.5) (0.7 . 5.8))
+             ((0 . 3) (0 . 3) (0.5 . 2.6) (0.5 . 2.4)) ) PhrasingSlur
+}
 shpSlurI = \shape #'(( 0 . 0.3) (0 . 0.3) (0 . 0.3) (0 . 0.3)) Slur
 shpSlurJ = \shape #'(( 0 . -0.6) (0 . -0.8) (0 . -0.8) (-0.2 . -0.6)) Slur
 shpSlurK = \shape #'(( 0 . -2.3) (0 . -2.3) (0 . -2.3) (0 . -2.3)) Slur
@@ -391,15 +398,17 @@ shpSlurL = \shape #'(( 0 . -1.9) (0 . -1.9) (0 . -1.9) (0 . -1.9)) Slur
 shpSlurM = \shape #'((-1.2 . 0) (-0.5 . -0.4) (0.6 . -0.2) (0.7 . 0)) Tie
 shpSlurN = { \shpSlurM \shape #'((-0.3 . 3.2) (0 . 3.2) (-1.0 . 3.5) (0.7 . 2.6)) Slur }
 shpSlurO = \shape #'(( 0 . 1.2) (0 . 2.0) (-2.0 . 2.0) (0 . -1.6)) Slur
-shpSlurP = \shape #'( ((0 . -0.4) (0 . -0.4) (0 . -0.4) (0 . 0)) 
+shpSlurP = \shape #'( ((0 . -0.4) (0 . -0.4) (0 . -0.4) (0 . 0))
                       ((0 . 2.3) (0 . 2.6) (0.5 . 2.6) (0.5 . 2.4)) )PhrasingSlur
 shpSlurQ = \shape #'((0 . -0.4) (0 . -0.6) (0 . -0.6) (0 . -0.3)) Slur
-shpSlurR = {  \shpSlurM
-              \shape #'( ((0 . 3) (0 . 3.5) (-1.0 . 5.5) (0.7 . 5.8)) 
-                         ((-2.3 . 0.3) (1 . 1.8) (-1.5 . -1.3) (-0.6 . -3.2)) ) PhrasingSlur }
+shpSlurR = {
+  \shpSlurM
+  \shape #'( ((0 . 3) (0 . 3.5) (-1.0 . 5.5) (0.7 . 5.8))
+             ((-2.3 . 0.3) (1 . 1.8) (-1.5 . -1.3) (-0.6 . -3.2)) ) PhrasingSlur
+}
 shpSlurS = \shape #'((0 . -0.4) (0 . 0.6) (-1 . 0.6) (-0.4 . -1.2)) PhrasingSlur
 shpSlurT = \shape #'((0.5 . 0.8) (0.5 . 0.8) (1 . 1) (0.6 . 2)) Slur
-shpSlurU = \shape #'( ((0 . -2) (3 . 1.0) (1 . 1.0) (0 . -0.2)) 
+shpSlurU = \shape #'( ((0 . -2) (3 . 1.0) (1 . 1.0) (0 . -0.2))
                       ((-2.0 . 4.0) (-1 . 3.7) (0.5 . 2.8) (0.0 . 2.6)) )PhrasingSlur
 shpSlurV = \shape #'((-0.3 . 1.4) (0 . 1.3) (0 . 0.6) (0 . 0)) PhrasingSlur
 shpSlurW = \shape #'((0.2 . 0.6) (0 . 0.8) (0 . 0.5) (0 . 0.3)) Slur
@@ -410,8 +419,10 @@ shpSlurZ = \shape #'( ((-0.5 . 0.5) (3 . -0.5) (-5 . -0.2) (0.0 . 1.3))
 shpSlurAA = \shape #'( ((-0.9 . 0.7) (0 . 1.3) (-1 . 0.3) (0.0 . -1.5))
                        ((-3.2 . 0.2) (0 . 3.5) (-1.0 . 1) (0.4 . -1.0))
                        ((0.3 . 0.8) (0.3 . 0.4) (0.4 . 0.2) (0 . 0)) ) PhrasingSlur
-shpSlurAB = { \shape #'((-0.4 . -0.4) (0 . 1) (0 . 1.4) (0 . 0.6)) PhrasingSlur
-              \shape #'((0.3 . 0) (0.3 . 0.4) (-0.3 . 0.4) (-0.2 . 0)) Tie }
+shpSlurAB = {
+  \shape #'((-0.4 . -0.4) (0 . 1) (0 . 1.4) (0 . 0.6)) PhrasingSlur
+  \shape #'((0.3 . 0) (0.3 . 0.4) (-0.3 . 0.4) (-0.2 . 0)) Tie
+}
 shpSlurAC = \shape #'((-0.3 . 0.6) (0 . 0.8) (0 . 0.9) (0.6 . 0.6)) Slur
 shpSlurAD = \shape #'((-1.2 . 0.2) (-0.3 . 0.7) (0.3 . 0.7) (1.1 . 0.3)) Tie
 shpSlurAE = \shape #'((-1.2 . 0.4) (-0.6 . 1.2) (0.6 . 1.2) (1.1 . 0.6)) Tie
@@ -430,18 +441,19 @@ shpSlurAQ = \shape #'((0 . 0) (0 . -0.2) (-0.5 . -1.0) (-0.8 . -0.9)) Slur
 shpSlurAR = \shape #'((0.7 . 1.0) (0 . 1.0) (0 . 0.5) (0.3 . 0.4)) Slur
 shpSlurAS = \shape #'((-0.7 . -1.8) (0 . -1.3) (0 . -1.3) (-0.3 . -1.3)) Slur
 shpSlurAT = \shape #'( ((0 . 0.0) (3 . 0.5) (-0.5 . 0.6) (0.5 . 1.0))
-                      ((0 . 1.7) (0 . 1.0) (0 . 0.6) (0 . 0)) ) PhrasingSlur
+                       ((0 . 1.7) (0 . 1.0) (0 . 0.6) (0 . 0)) ) PhrasingSlur
 shpSlurAU = \shape #'((0.9 . 1.7) (1.2 . -0.9) (0.0 . -1.0) (0.6 . 0.5)) Slur
 shpSlurAV = \shape #'((1.0 . 2.1) (0.6 . 0.9) (0.6 . 0.5) (0.6 . 0.2)) Slur
 shpSlurAW = {
-         \shape #'((0 . -0.3) (0 . -0.3) (0 . -0.3) (0 . -0.3)) Slur
-         \once \override Slur.padding = 0.0 }
+  \shape #'((0 . -0.3) (0 . -0.3) (0 . -0.3) (0 . -0.3)) Slur
+  \once \override Slur.padding = 0.0
+}
 shpSlurAX = \shape #'((-0.6 . -0.5) (0 . 0) (-4 . 0.2) (-0.3 . -0.9)) PhrasingSlur
 shpSlurAY = \shape #'((-0.4 . 0.5) (2 . 0.9) (0 . 2) (0.4 . -1.6)) Slur
 shpSlurAZ = \shape #'((-0.8 . 1) (0 . 0.6) (0 . 0.6) (0.4 . 1)) Slur
 shpSlurBA = \shape #'((-0.6 . -0.7) (0 . 1) (0 . 1) (0.7 . -1)) Slur
 shpSlurBB = \shape #'( ((0 . 0.6) (0 . 0) (0 . -0.6) (-0.5 . -2.0))
-                      ((0 . 6) (1 . 5.5) (1.3 . 5.2) (1 . 3)) ) Slur
+                       ((0 . 6) (1 . 5.5) (1.3 . 5.2) (1 . 3)) ) Slur
 shpSlurBC = \shape #'((0.6 . 2) (1 . 1) (0 . 0) (0 . 0)) Slur
 shpSlurBD = \shape #'((0.6 . 2) (0 . 0) (0 . -1) (-0.4 . -1.5)) Slur
 shpSlurBE = \shape #'((0 . 0.2) (0 . 0.8) (0 . 0.6) (0 . 0.4)) Slur
@@ -457,7 +469,7 @@ shpSlurBN = \shape #'((0 . 0.4) (0 . 0.4) (0 . 0.4) (0 . 0.4)) Slur
 shpSlurBO = \shape #'((-0.9 . -0.6) (0 . 0) (-3.5 . 1) (0 . -0.1)) Slur
 shpSlurBP = \shape #'((-0.2 . -0.3) (2 . 0.1) (-2 . 0.1) (0.2 . -0.3)) Slur
 shpSlurBQ = \shape #'( ((-0.4 . 0.4) (1 . 1) (-1 . 2.5) (0 . 5))
-                      ((-2 . -2) (1 . -0.9) (-1.6 . -1.5) (0 . -0.7)) ) PhrasingSlur
+                       ((-2 . -2) (1 . -0.9) (-1.6 . -1.5) (0 . -0.7)) ) PhrasingSlur
 shpSlurBR = \shape #'( ((0 . 0) (0 . 0) (0 . 0.3) (0 . 0.4))
                        ((0 . -1.6) (0 . -1.9) (0 . -1.5) (0 . -1.1)) ) Slur
 shpSlurBS = \shape #'( ((0 . 0) (0 . 0) (0 . 0) (0 . 0))
@@ -469,9 +481,11 @@ shpSlurBV = \shape #'((0 . 0) (0 . 1.5) (-1 . 1.7) (0 . 0.5)) Slur
 shpSlurBW = \shape #'((0 . 0) (0 . 0.7) (-1 . 0.7) (0 . 0)) Slur
 shpSlurBX = \shape #'((-0.5 . 1) (0 . -1.3) (-0.8 . -1.5) (0 . 0.5)) Slur
 shpSlurBY = \shape #'((-0.5 . 0.4) (0 . 0.9) (0 . 0.7) (0 . 0.7)) Slur
-shpSlurBZ = {  \shpSlurM
-              \shape #'( ((0 . 3) (0 . 3.5) (-1.0 . 5.5) (0.7 . 5.8)) 
-                         ((0 . 2) (0 . 2) (0 . 2) (0 . 2))  ) PhrasingSlur }
+shpSlurBZ = {
+  \shpSlurM
+  \shape #'( ((0 . 3) (0 . 3.5) (-1.0 . 5.5) (0.7 . 5.8))
+             ((0 . 2) (0 . 2) (0 . 2) (0 . 2))  ) PhrasingSlur
+}
 shpSlurCA = \shape #'((0.3 . -2.5) (0 . -2.3) (0 . -2.3) (-0.3 . -2.3)) Slur
 shpSlurCB = \shape #'(( 0 . 0.6) (0 . 0.6) (0 . 0.6) (0 . 0.6)) Slur
 shpSlurCC = \shape #'(( 0.3 . -0.8) (0 . -0.4) (0 . 0.2) (0 . 0)) Slur
@@ -549,13 +563,19 @@ shpSlurEM = \shape #'( ((-0.3 . -1.1) (1 . 1) (-1 . 1) (0 . -0.7))
 shpSlurEN = \shape #'((0.3 . 0.3) (0.5 . -0.4) (-0.5 . -0.4) (0.3 . 0.2)) Tie
 shpSlurEO = \shape #'( ((0 . 0) (0 . 0.3) (-0.5 . 0.5) (0.4 . 1))
                        ((0 . 1.3) (0.3 . 0.8) (-0.1 . 0.7) (-0.2 . 0)) ) Slur
-shpSlurEP = { \shape #'((0.4 . -0.4) (0.5 . 0.1) (-0.5 . 0.1) (-0.3 . -0.3)) Tie
-              \shape #'((0.1 . -0.8) (1 . 1) (-1 . 1.5) (0.2 . -0.7)) PhrasingSlur }
-shpSlurEQ = { \shape #'((0.7 . -0.3) (1 . 0.4) (-1 . 0.4) (-0.3 . -0.3)) Tie
-              \shape #'((0.5 . -1.6) (1 . 0.3) (-2 . 1.5) (-0.1 . -0.7)) PhrasingSlur }
-shpSlurER = { \shape #'((0.7 . -0.3) (1 . 0.4) (-1 . 0.4) (-0.3 . -0.3)) Tie
-              \shape #'( ((0 . -1.3) (2.5 . 2.5) (-2 . 1.5) (0 . -1.4))
-                         ((0 . 7.6) (0.3 . 6.9) (0.7 . 6.3) (0.7 . 4.6)) ) PhrasingSlur }
+shpSlurEP = {
+  \shape #'((0.4 . -0.4) (0.5 . 0.1) (-0.5 . 0.1) (-0.3 . -0.3)) Tie
+  \shape #'((0.1 . -0.8) (1 . 1) (-1 . 1.5) (0.2 . -0.7)) PhrasingSlur
+}
+shpSlurEQ = {
+  \shape #'((0.7 . -0.3) (1 . 0.4) (-1 . 0.4) (-0.3 . -0.3)) Tie
+  \shape #'((0.5 . -1.6) (1 . 0.3) (-2 . 1.5) (-0.1 . -0.7)) PhrasingSlur
+}
+shpSlurER = {
+  \shape #'((0.7 . -0.3) (1 . 0.4) (-1 . 0.4) (-0.3 . -0.3)) Tie
+  \shape #'( ((0 . -1.3) (2.5 . 2.5) (-2 . 1.5) (0 . -1.4))
+             ((0 . 7.6) (0.3 . 6.9) (0.7 . 6.3) (0.7 . 4.6)) ) PhrasingSlur
+}
 shpSlurES = \shape #'((-0.5 . 3) (1 . -1.6) (-1 . 0.4) (0.4 . 2.2)) Slur
 shpSlurET = \shape #'((-0.5 . 3) (1 . 1) (-1 . -1.4) (0.4 . 0)) Slur
 shpSlurEU = { \shpSlurM \shape #'((-0.5 . 2.9) (0 . 2.9) (-1.0 . 3.1) (0.7 . 2.6)) Slur }
@@ -588,8 +608,10 @@ shpSlurFU = \shape #'(( -0.6 . 2.7) (1 . -3.7) (-1 . -5) (0.2 . -0.3)) PhrasingS
 shpSlurFV = \shape #'(( -0.4 . -0.8) (1 . -0.2) (-1 . 0.2) (0.3 . -0.1)) PhrasingSlur
 shpSlurFW = \shape #'( (( -0.6 . -0.2) (1 . -0.2) (-1 . 0) (0.3 . 0))
                        (( -0.6 . 3.1) (0 . 2.5) (0 . 1.1) (0.3 . 0.1)) ) PhrasingSlur
-shpSlurFX = { \shape #'(( -0.4 . 0) (1 . -1.0) (-1 . -1.1) (0.3 . -0.4)) PhrasingSlur
-              \shape #'((0 . 0) (0 . -0.3) (0 . -0.3) (0 . -0.3)) Slur }
+shpSlurFX = {
+  \shape #'(( -0.4 . 0) (1 . -1.0) (-1 . -1.1) (0.3 . -0.4)) PhrasingSlur
+  \shape #'((0 . 0) (0 . -0.3) (0 . -0.3) (0 . -0.3)) Slur
+}
 shpSlurFY = \shape #'((0 . 0) (1 . 0.2) (0 . -0.6) (0 . -1.2)) Slur
 shpSlurFZ = \shape #'((-0.4 . 0.3) (1 . -0.2) (-1 . -0.2) (0.6 . 1)) PhrasingSlur
 shpSlurGA = \shape #'((0 . 0) (8 . -0.3) (-2 . 3) (0.3 . -1)) PhrasingSlur
@@ -605,9 +627,11 @@ shpSlurGF = \shape #'( ((-0.7 . 2.7) (-0.4 . 2.5) (0 . 2.5) (0 . 2.7))
 shpSlurGG = \shape #'((0.4 . 1) (0 . 1.3) (0 . 1.3) (-1 . 1)) Slur
 shpSlurGH = \shape #'((-0.4 . 1) (0 . 1.9) (0 . 1.2) (0 . 1.3)) Slur
 shpSlurGI = \shape #'((-0.4 . 0.8) (0 . 1.4) (0 . 0.6) (0 . 0.3)) Slur
-shpSlurGJ = { \shape #'((-0.4 . 0.2) (-0.2 . 0.2) (0 . 0.2) (0 . 0.2)) Tie
-              \shape #'( ((0 . 0.2) (0 . 0.2) (0 . 0.2) (0 . 0.2))
-                         ((-1 . 0) (3 . -0.5) (-3 . -1) (-0.9 . 3)) ) PhrasingSlur }
+shpSlurGJ = {
+  \shape #'((-0.4 . 0.2) (-0.2 . 0.2) (0 . 0.2) (0 . 0.2)) Tie
+  \shape #'( ((0 . 0.2) (0 . 0.2) (0 . 0.2) (0 . 0.2))
+             ((-1 . 0) (3 . -0.5) (-3 . -1) (-0.9 . 3)) ) PhrasingSlur
+}
 shpSlurGK = \shape #'((-0.3 . -1) (0 . 0) (0 . 0) (0 . 0)) Slur
 shpSlurGL = \shape #'((0.7 . -0.6) (0 . -0.6) (0 . -0.6) (0 . -0.3)) Slur
 shpSlurGM = \shape #'((0.3 . 0.5) (0.3 . 0.5) (0.3 . 0.5) (0.3 . 0.5)) Slur
@@ -618,7 +642,7 @@ shpSlurGQ = \shape #'((0.5 . -1.6) (1 . -0.2) (-1 . 0.4) (-0.5 . -0.6)) Phrasing
 shpSlurGR = \shape #'((2 . -0.5) (1 . -0.2) (-0.5 . 0.3) (0.5 . 0)) Slur
 shpSlurGS = \shape #'((-1 . 2.5) (1 . 2.3) (-1 . 0.7) (0 . 0)) Slur
 shpSlurGT = \shape #'((0.3 . 0.7) (1 . 0.7) (-1 . 0.7) (0 . 1.2)) Slur
-shpSlurGU = \shape #'( ((0 . 0) (2 . 1) (-2 . 1) (0 . 0.4)) 
+shpSlurGU = \shape #'( ((0 . 0) (2 . 1) (-2 . 1) (0 . 0.4))
                        ((-0.6 . 3.8) (-0.4 . 3.2) (0 . 2.3) (0.2 . 1.5)) ) PhrasingSlur
 shpSlurGV = \shape #'((0.3 . -1.7) (0.5 . -1.0) (-0.5 . -0.4) (0 . -0.5)) Slur
 shpSlurGW = \shape #'((-1 . 2.5) (1 . 2.3) (-1 . -0.5) (-0.5 . -0.5)) Slur
@@ -633,202 +657,202 @@ shpSlurHF = \shape #'((0 . -1) (0 . 0.3) (-0.5 . -0.3) (-0.4 . -1)) Slur
 shpSlurHG = \shape #'((0 . 0) (0.5 . 0.4) (-0.5 . 0.4) (0 . 0)) Tie
 shpSlurHH = \shape #'((0 . -0.6) (0 . -0.4) (0 . -0.4) (0 . -0.7)) Slur
 shpSlurHI = \shape #'((0 . 1.8) (0 . 1.8) (0 . 1.9) (0 . 2.0)) Slur
-shpSlurHJ = \shape #'( ((0 . 3.8) (0 . 4.0) (-1.0 . 5.5) (0.7 . 5.8)) 
+shpSlurHJ = \shape #'( ((0 . 3.8) (0 . 4.0) (-1.0 . 5.5) (0.7 . 5.8))
                        ((0 . 2) (0 . 2) (0 . 2) (0 . 2))  ) PhrasingSlur
 shpSlurHK = \shape #'((0.3 . 0.8) (0.4 . 0) (0.3 . -0.4) (0 . 0)) Slur
 shpSlurHL = \shape #'((0 . 0) (0.3 . -0.1) (-1.2 . -0.1) (-1.2 . -0.9)) Slur
 
-posHairpinToBlnF = \once \override Hairpin.to-barline = ##f 
+posHairpinToBlnF = \once \override Hairpin.to-barline = ##f
 posHairpinA = {
-            \once \override Hairpin.rotation = #'( 1.6 -1 0 )
-            \once \override Hairpin.extra-offset = #'( 0 . 9.3 )
-            \once \override Hairpin.padding = 0.0
+  \once \override Hairpin.rotation = #'( 1.6 -1 0 )
+  \once \override Hairpin.extra-offset = #'( 0 . 9.3 )
+  \once \override Hairpin.padding = 0.0
 }
 posHairpinB = \once \override Hairpin.extra-offset = #'( -3.0 . 0 )
 posHairpinC = \once \override Hairpin.extra-offset = #'( 0 . -1 )
 posHairpinD = {
-            \once \override Hairpin.rotation = #'( -1.6 -1 0 )
-            \once \override Hairpin.extra-offset = #'( 0 . 8.9 )
-            \once \override Hairpin.padding = 0.0
-            \once \override Hairpin.height = 0.45
+  \once \override Hairpin.rotation = #'( -1.6 -1 0 )
+  \once \override Hairpin.extra-offset = #'( 0 . 8.9 )
+  \once \override Hairpin.padding = 0.0
+  \once \override Hairpin.height = 0.45
 }
 posHairpinE = {
-            \once \override Hairpin.extra-offset = #'( 1 . -1 )
-            \once \override Hairpin.padding = 2.0
+  \once \override Hairpin.extra-offset = #'( 1 . -1 )
+  \once \override Hairpin.padding = 2.0
 }
 posHairpinF = {
-            \once \override Hairpin.rotation = #'( 1.0 -1 0 )
-            \once \override Hairpin.extra-offset = #'( 0 . -0.6 )
-            \once \override Hairpin.padding = 0.0
+  \once \override Hairpin.rotation = #'( 1.0 -1 0 )
+  \once \override Hairpin.extra-offset = #'( 0 . -0.6 )
+  \once \override Hairpin.padding = 0.0
 }
 posHairpinG = {
-            \once \override Hairpin.height = 0.49
-            \once \override Hairpin.padding = 0.0
+  \once \override Hairpin.height = 0.49
+  \once \override Hairpin.padding = 0.0
 }
 posHairpinH = {
-            \override Beam.positions = #'( -2.6 . -1.7 )
-            \override Hairpin.rotation = #'( 4.0 -1 0 )
-            \override Hairpin.height = 0.42
-            \override Hairpin.padding = 0
+  \override Beam.positions = #'( -2.6 . -1.7 )
+  \override Hairpin.rotation = #'( 4.0 -1 0 )
+  \override Hairpin.height = 0.42
+  \override Hairpin.padding = 0
 }
 posHairpinHrvt = {
-            \revert Beam.positions
-            \revert Hairpin.rotation
-            \revert Hairpin.height
-            \revert Hairpin.padding
+  \revert Beam.positions
+  \revert Hairpin.rotation
+  \revert Hairpin.height
+  \revert Hairpin.padding
 }
 posHairpinI = \once \override Hairpin.extra-offset = #'( 0 . 0.3 )
 posHairpinJ = {
-            \once \override Hairpin.rotation = #'( 3.0 -1 0 )
-            \once \override Hairpin.extra-offset = #'( 0.2 . -0.7 )
+  \once \override Hairpin.rotation = #'( 3.0 -1 0 )
+  \once \override Hairpin.extra-offset = #'( 0.2 . -0.7 )
 }
 posHairpinK = {
-            \once \override Hairpin.rotation = #'( 13.0 -1 0 )
-            \once \override Hairpin.extra-offset = #'( 0 . -3 )
-            \once \override Hairpin.height = 0.5
+  \once \override Hairpin.rotation = #'( 13.0 -1 0 )
+  \once \override Hairpin.extra-offset = #'( 0 . -3 )
+  \once \override Hairpin.height = 0.5
 }
 posHairpinL = \once \override Hairpin.extra-offset = #'( 0.8 . 0 )
 posHairpinM = {
-            \once \override Hairpin.rotation = #'( 3.5 -1 0 )
-            \once \override Hairpin.extra-offset = #'( -1 . 0 )
-            \once \override Hairpin.bound-padding = 0
+  \once \override Hairpin.rotation = #'( 3.5 -1 0 )
+  \once \override Hairpin.extra-offset = #'( -1 . 0 )
+  \once \override Hairpin.bound-padding = 0
 }
 posHairpinN = {
-            \once \override Hairpin.rotation = #'( -10 1 0 )
-            \once \override Hairpin.extra-offset = #'( 0 . -2.4 )
-            \once \override Hairpin.bound-padding = 0
+  \once \override Hairpin.rotation = #'( -10 1 0 )
+  \once \override Hairpin.extra-offset = #'( 0 . -2.4 )
+  \once \override Hairpin.bound-padding = 0
 }
 posHairpinO = {
-            \once \override Hairpin.rotation = #'( -4 0 0 )
-            \once \override Hairpin.height = 0.40
-            \once \override Hairpin.bound-padding = 0.0
-            \once \override Hairpin.minimum-length = 3.5
-            \once \override Hairpin.extra-offset = #'( -0.3 . 0 )
+  \once \override Hairpin.rotation = #'( -4 0 0 )
+  \once \override Hairpin.height = 0.40
+  \once \override Hairpin.bound-padding = 0.0
+  \once \override Hairpin.minimum-length = 3.5
+  \once \override Hairpin.extra-offset = #'( -0.3 . 0 )
 }
 posHairpinP = {
-            \override Hairpin.height = 0.40
-            \override Hairpin.bound-padding = 0.0
-            \override Hairpin.minimum-length = 2.6
+  \override Hairpin.height = 0.40
+  \override Hairpin.bound-padding = 0.0
+  \override Hairpin.minimum-length = 2.6
 }
 posHairpinPrev = {
-            \revert Hairpin.height
-            \revert Hairpin.bound-padding
-            \revert Hairpin.minimum-length
+  \revert Hairpin.height
+  \revert Hairpin.bound-padding
+  \revert Hairpin.minimum-length
 }
 posHairpinQ = \once \override Hairpin.extra-offset = #'( -0.7 . 0 )
 posHairpinR = {
-            \once \override Hairpin.rotation = #'( 5 0 0 )
-            \once \override Hairpin.height = 0.88
-            \once \override Hairpin.bound-padding = 0.0
-            \once \override Hairpin.extra-offset = #'( 23.3 . 1.2 )
+  \once \override Hairpin.rotation = #'( 5 0 0 )
+  \once \override Hairpin.height = 0.88
+  \once \override Hairpin.bound-padding = 0.0
+  \once \override Hairpin.extra-offset = #'( 23.3 . 1.2 )
 }
 posHairpinS = {
-            \once \override Hairpin.rotation = #'( 3 0 0 )
-            \once \override Hairpin.height = 0.86
-            \once \override Hairpin.bound-padding = 0.0
-            \once \override Hairpin.extra-offset = #'(-27 . -1.8)
+  \once \override Hairpin.rotation = #'( 3 0 0 )
+  \once \override Hairpin.height = 0.86
+  \once \override Hairpin.bound-padding = 0.0
+  \once \override Hairpin.extra-offset = #'(-27 . -1.8)
 }
 posHairpinT ={
-            \once \override Hairpin.height = 0.4
-            \once \override Hairpin.extra-offset = #'( 0 . -0.35 )
+  \once \override Hairpin.height = 0.4
+  \once \override Hairpin.extra-offset = #'( 0 . -0.35 )
 }
 posHairpinU = {
-            \once \override Hairpin.outside-staff-priority = ##f
-            \once \override Hairpin.height = 0.5
-            \once \override Hairpin.extra-offset = #'( -0.6 . 0 )
+  \once \override Hairpin.outside-staff-priority = ##f
+  \once \override Hairpin.height = 0.5
+  \once \override Hairpin.extra-offset = #'( -0.6 . 0 )
 }
 posHairpinV = {
-            \once \override Hairpin.rotation = #'( 2 -1 0 )
-            \revert Hairpin.height
+  \once \override Hairpin.rotation = #'( 2 -1 0 )
+  \revert Hairpin.height
 }
 posHairpinW = \once \override Hairpin.height = 0.48
 posHairpinY = {
-            \once \override Hairpin.rotation = #'( 0.9 -1 0 )
-            \once \override Hairpin.height = 0.86
-            \once \override Hairpin.bound-padding = 0.0
-            \once \override Hairpin.extra-offset = #'( -0.5 . 0.1 )
+  \once \override Hairpin.rotation = #'( 0.9 -1 0 )
+  \once \override Hairpin.height = 0.86
+  \once \override Hairpin.bound-padding = 0.0
+  \once \override Hairpin.extra-offset = #'( -0.5 . 0.1 )
 }
 posHairpinZ = {
-            \once \override Hairpin.rotation = #'( -0.9 1 0 )
-            \once \override Hairpin.height = 0.86
-            \once \override Hairpin.bound-padding = 0.0
-            \once \override Hairpin.extra-offset = #'( -0.5 . 0.1 )
+  \once \override Hairpin.rotation = #'( -0.9 1 0 )
+  \once \override Hairpin.height = 0.86
+  \once \override Hairpin.bound-padding = 0.0
+  \once \override Hairpin.extra-offset = #'( -0.5 . 0.1 )
 }
 posHairpinAA = {
-            \once \override Hairpin.avoid-slur = #'inside
-            \once \override Hairpin.outside-staff-priority = ##f
-            \once \override Hairpin.rotation = #'( 5.6 -1 0 )
-            \once \override Hairpin.height = 0.5
-            \once \override Hairpin.extra-offset = #'( 1.7 . 16.0 )
-            \once \override Hairpin.thickness = 1.6
+  \once \override Hairpin.avoid-slur = #'inside
+  \once \override Hairpin.outside-staff-priority = ##f
+  \once \override Hairpin.rotation = #'( 5.6 -1 0 )
+  \once \override Hairpin.height = 0.5
+  \once \override Hairpin.extra-offset = #'( 1.7 . 16.0 )
+  \once \override Hairpin.thickness = 1.6
 }
 posHairpinAB = \once \override Hairpin.rotation = #'( 3 -1 0 )
 posHairpinAC = {
-            \alterBroken rotation #'((0.9 -1 0 ) (2 -1 0 )) Hairpin
-            \alterBroken extra-offset #'(( 0 . 11.6 ) ( 1 . 12.6 )) Hairpin
-            \alterBroken height #'( 1.2 0.2 ) Hairpin
+  \alterBroken rotation #'((0.9 -1 0 ) (2 -1 0 )) Hairpin
+  \alterBroken extra-offset #'(( 0 . 11.6 ) ( 1 . 12.6 )) Hairpin
+  \alterBroken height #'( 1.2 0.2 ) Hairpin
 }
 posHairpinAD = \alterBroken extra-offset #'(( 0 . 0 ) ( 0 . 0.8 )) Hairpin
 posHairpinAE = {
-            \once \override Hairpin.avoid-slur = #'inside
-            \once \override Hairpin.outside-staff-priority = ##f
-            \once \override Hairpin.rotation = #'( -2 -1 0 )
-            \once \override Hairpin.extra-offset = #'( 18 . -0.7 )
+  \once \override Hairpin.avoid-slur = #'inside
+  \once \override Hairpin.outside-staff-priority = ##f
+  \once \override Hairpin.rotation = #'( -2 -1 0 )
+  \once \override Hairpin.extra-offset = #'( 18 . -0.7 )
 }
 posHairpinAF = \once \override Hairpin.height = 0.46
 posHairpinAG = {
-            \override Hairpin.extra-offset = #'(0 . 0)
-            \revert Hairpin.rotation
-            \once \alterBroken rotation #'((5 0 0 ) (0 -1 0 )) Hairpin
-            \once \alterBroken height #'( 1.0 0.2 ) Hairpin
+  \override Hairpin.extra-offset = #'(0 . 0)
+  \revert Hairpin.rotation
+  \once \alterBroken rotation #'((5 0 0 ) (0 -1 0 )) Hairpin
+  \once \alterBroken height #'( 1.0 0.2 ) Hairpin
 }
 posHairpinAH = \once \override Hairpin.rotation = #'( 1.3 -1 0 )
 posHairpinAI = {
-    \revert Hairpin.extra-offset
-    \revert Hairpin.height
-    \revert Hairpin.rotation
-    \once \override Hairpin.extra-offset = #'(-7.6 . 14.1)
-    \once \override Hairpin.rotation = #'( 3.3 -1 0 )
-    \once \override Hairpin.height = 1.1
+  \revert Hairpin.extra-offset
+  \revert Hairpin.height
+  \revert Hairpin.rotation
+  \once \override Hairpin.extra-offset = #'(-7.6 . 14.1)
+  \once \override Hairpin.rotation = #'( 3.3 -1 0 )
+  \once \override Hairpin.height = 1.1
 }
 posHairpinAJ = {
-    \once \override Hairpin.extra-offset = #'(23.6 . -1.6)
-    \once \override Hairpin.rotation = #'( 6 -1 0 )
-    \once \override Hairpin.height = 0.9
+  \once \override Hairpin.extra-offset = #'(23.6 . -1.6)
+  \once \override Hairpin.rotation = #'( 6 -1 0 )
+  \once \override Hairpin.height = 0.9
 }
 posHairpinAK = {
-    \once \override Hairpin.rotation = #'( -6 -0.5 0 )
-    \once \override Hairpin.height = 0.6
+  \once \override Hairpin.rotation = #'( -6 -0.5 0 )
+  \once \override Hairpin.height = 0.6
 }
 posHairpinAL = {
-    \once \override Hairpin.rotation = #'( 4 1 0 )
-    \once \override Hairpin.height = 0.5
+  \once \override Hairpin.rotation = #'( 4 1 0 )
+  \once \override Hairpin.height = 0.5
 }
 posHairpinAM = {
-    \once \override Hairpin.rotation = #'( -4 -1 0 )
-    \once \override Hairpin.height = 0.5
+  \once \override Hairpin.rotation = #'( -4 -1 0 )
+  \once \override Hairpin.height = 0.5
 }
 posHairpinAN = {
-    \once \override Hairpin.extra-offset = #'(0 . -2.1)
-    \once \override Hairpin.rotation = #'( 28 1 0 )
-    \once \override Hairpin.height = 0.4
+  \once \override Hairpin.extra-offset = #'(0 . -2.1)
+  \once \override Hairpin.rotation = #'( 28 1 0 )
+  \once \override Hairpin.height = 0.4
 }
 posHairpinAO = {
-    \once \override Hairpin.extra-offset = #'(10.2 . -6)
-    \once \override Hairpin.rotation = #'( 13.5 1 0 )
-    \once \override Hairpin.height = 0.56
+  \once \override Hairpin.extra-offset = #'(10.2 . -6)
+  \once \override Hairpin.rotation = #'( 13.5 1 0 )
+  \once \override Hairpin.height = 0.56
 }
 posHairpinAP = {
-            \once \override Hairpin.rotation = #'( 3 0 0 )
-            \once \override Hairpin.extra-offset = #'( -40 . -1.6 )
-            \once \override Hairpin.height = 0.8
+  \once \override Hairpin.rotation = #'( 3 0 0 )
+  \once \override Hairpin.extra-offset = #'( -40 . -1.6 )
+  \once \override Hairpin.height = 0.8
 }
 posHairpinAQ = \once \override Hairpin.extra-offset = #'( 2.7 . 0 )
 posHairpinAR = \once \override Hairpin.extra-offset = #'( 0 . 9.4 )
 posHairpinAS = \once \override Hairpin.extra-offset = #'( 2 . 1 )
 posHairpinAT = {
-            \once \override Hairpin.extra-offset = #'( 0 . -1 )
-            \once \override Hairpin.height = 0.48
+  \once \override Hairpin.extra-offset = #'( 0 . -1 )
+  \once \override Hairpin.height = 0.48
 }
 posHairpinAU = \once \override Hairpin.height = 0.48
 posHairpinAV = \once \override Hairpin.extra-offset = #'( -29.7 . 1.4 )
@@ -851,7 +875,7 @@ cntBeamRtOne = \set stemRightBeamCount = #1
 cntBeamLfOne = \set stemLeftBeamCount = #1
 
 posScriptA = \once \override TextScript.extra-offset = #'( 0 . -0.5 )
-posScriptB = \once \override Script.extra-offset = #'( 0.2 . -0.7 ) 
+posScriptB = \once \override Script.extra-offset = #'( 0.2 . -0.7 )
 posScriptC = \once \override TextScript.extra-offset = #'( 0.5 . 0.6 )
 posScriptD = \once \override Script.extra-offset = #'( 0.3 . -0.4 )
 posScriptE = \once \override TextScript.extra-offset = #'( -0.3 . -1.3 )
@@ -864,60 +888,62 @@ posScriptK = \once \override Script.extra-offset = #'( -0.4 . -0.4 )
 posScriptL = \once \override TextScript.extra-offset = #'( -0.7 . -0.5 )
 posScriptM = \once \override DynamicText.extra-offset = #'( 0 . -0.9 )
 posScriptN = {
-           \once \override DynamicText.extra-offset = #'( -3.3 . -1.3 )
-           \once \override DynamicText.padding = 0.0 }
+  \once \override DynamicText.extra-offset = #'( -3.3 . -1.3 )
+  \once \override DynamicText.padding = 0.0
+}
 posScriptO = {
-           \once \override Script.extra-offset = #'( 0.3 . 0.5 )
-           \once \override DynamicText.extra-offset = #'( 0.4 . 0.7 ) }
+  \once \override Script.extra-offset = #'( 0.3 . 0.5 )
+  \once \override DynamicText.extra-offset = #'( 0.4 . 0.7 )
+}
 posScriptP = \once \override TextScript.extra-offset = #'( -1.4 . -1.3 )
 posScriptQ = \once \override Script.extra-offset = #'( 0.3 . -1 )
 posScriptR = \once \override Script.extra-offset = #'( 0 . 0.3 )
 posScriptS = \once \override DynamicText.extra-offset = #'( 0.6 . 1 )
 posScriptT = {
-          \once \override TextScript.staff-padding = 0.0
-          \once \override TextScript.padding = 0.0
-          \once \override TextScript.extra-offset = #'(1.1 . -0.4 )
+  \once \override TextScript.staff-padding = 0.0
+  \once \override TextScript.padding = 0.0
+  \once \override TextScript.extra-offset = #'(1.1 . -0.4 )
 }
 posScriptU = \once \override DynamicText.extra-offset = #'(0 . -0.7)
 posScriptV = {
-          \once \override TextScript.staff-padding = 0.0
-          \once \override TextScript.padding = 0.0
-          \once \override TextScript.extra-offset = #'(1.6 . -0.5)
+  \once \override TextScript.staff-padding = 0.0
+  \once \override TextScript.padding = 0.0
+  \once \override TextScript.extra-offset = #'(1.6 . -0.5)
 }
 posScriptW = {
-          \once \override TextScript.outside-staff-priority = ##f
-          \once \override TextScript.extra-offset = #'(-1.8 . -1.8 )
+  \once \override TextScript.outside-staff-priority = ##f
+  \once \override TextScript.extra-offset = #'(-1.8 . -1.8 )
 }
 posScriptY = \override Script.extra-offset = #'( 0.3 . 0.7 )
 posScriptYrev = \revert Script.extra-offset
 posScriptZ = {
-          \once \override TextScript.extra-offset = #'( -41 . 0.5 )
-          \once \override TextScript.padding = 0.0
+  \once \override TextScript.extra-offset = #'( -41 . 0.5 )
+  \once \override TextScript.padding = 0.0
 }
 posScriptAA = \override DynamicText.extra-offset = #'( -0.2 . -0.4 )
 posScriptAB = {
-          \once \override TextScript.outside-staff-priority = ##f 
-          \once \override TextScript.extra-offset = #'( -0.3 . 0 )
+  \once \override TextScript.outside-staff-priority = ##f
+  \once \override TextScript.extra-offset = #'( -0.3 . 0 )
 }
 posScriptAC = \once \override Script.extra-offset = #'( 0 . 0.8 )
 posScriptAD = {
-          \once \override TextScript.avoid-slur = #'inside
-          \once \override TextScript.outside-staff-priority = ##f
-          \once \override TextScript.extra-offset = #'(1.8 . -7.0)
+  \once \override TextScript.avoid-slur = #'inside
+  \once \override TextScript.outside-staff-priority = ##f
+  \once \override TextScript.extra-offset = #'(1.8 . -7.0)
 }
 posScriptAE = \once \override DynamicText.extra-offset = #'(1.6 . -0.8 )
 posScriptAF = {
-          \once \override TextScript.avoid-slur = #'inside
-          \once \override TextScript.outside-staff-priority = ##f
-          \once \override TextScript.extra-offset = #'(3.0 . -6.35)
+  \once \override TextScript.avoid-slur = #'inside
+  \once \override TextScript.outside-staff-priority = ##f
+  \once \override TextScript.extra-offset = #'(3.0 . -6.35)
 }
 posScriptAG = \once \override Script.padding = 1.0
 posScriptAH = \once \override TextScript.padding = 2.0
 posScriptAI = \once \override TextScript.extra-offset = #'( -0.7 . -0.9 )
 posScriptAJ = {
-         \once \override Arpeggio.right-padding = -0.2
-         \once \override Arpeggio.left-padding = -0.2
-         \once \override Staff.AccidentalPlacement.left-padding = #-0.1
+  \once \override Arpeggio.right-padding = -0.2
+  \once \override Arpeggio.left-padding = -0.2
+  \once \override Staff.AccidentalPlacement.left-padding = #-0.1
 }
 posScriptAK = \once \override DynamicText.extra-offset = #'( -7.2 . 0 )
 posScriptAL = \once \override DynamicText.extra-offset = #'( 0.3 . -0.5 )
@@ -925,21 +951,22 @@ posScriptAM = \once \override DynamicText.extra-offset = #'( 1.3 . 0 )
 posScriptAN = \once \override Script.extra-offset = #'(0.4 . -0.6)
 posScriptAO = \once \override Script.avoid-slur = #'inside
 posScriptAP = {
-        \override Script.padding = 0.0
-        \override Script.extra-offset = #'( 0.3 . 0.3 )
+  \override Script.padding = 0.0
+  \override Script.extra-offset = #'( 0.3 . 0.3 )
 }
 posScriptAPrev = {
-        \revert Script.padding
-        \revert Script.extra-offset
+  \revert Script.padding
+  \revert Script.extra-offset
 }
 posScriptAQ = \once \override TupletNumber.extra-offset = #'( 0 . 0.9)
 posScriptAR = \once \override TextScript.extra-offset = #'(0.8 . 10.6)
 posScriptAS = \once \override TextScript.extra-offset = #'( 0 . -1.2 )
 posScriptAT = \once \override DynamicText.extra-offset = #'( -3 . -0.1 )
 posScriptAU = {
-           \once \override TextScript.padding = 0.0
-           \once \override TextScript.staff-padding = 0.0
-           \once \override TextScript.extra-offset = #'( 1.7 . 0.4 ) }
+  \once \override TextScript.padding = 0.0
+  \once \override TextScript.staff-padding = 0.0
+  \once \override TextScript.extra-offset = #'( 1.7 . 0.4 )
+}
 posScriptAV = \once \override TextScript.extra-offset = #'( 8.3 . 5.0 )
 posScriptAW = \once \override TextScript.extra-offset = #'( 16.2 . 5.5 )
 posScriptAX = \once \override DynamicText.extra-offset = #'( 0 . -2.4 )
@@ -947,9 +974,10 @@ posScriptAY = \once \override TextScript.extra-offset = #'( 2.1 . -10 )
 posScriptAZ = \once \override TextScript.extra-offset = #'( -1.9 . -1.9 )
 posScriptBA = \once \override TextScript.extra-offset = #'( -4 . -0.8 )
 posScriptBB = {
-          \once \override TextScript.avoid-slur = #'inside
-          \once \override TextScript.outside-staff-priority = ##f
-          \once \override TextScript.extra-offset = #'( 0 . 1.3 ) }
+  \once \override TextScript.avoid-slur = #'inside
+  \once \override TextScript.outside-staff-priority = ##f
+  \once \override TextScript.extra-offset = #'( 0 . 1.3 )
+}
 posScriptBC = \once \override TextScript.extra-offset = #'( -0.2 . -11.6 )
 posScriptBD = \once \override TextScript.extra-offset = #'( 1.3 . 0 )
 posScriptBE = \once \override TextScript.extra-offset = #'( 0 . -11.2 )
@@ -974,9 +1002,10 @@ posScriptBW = \once \override DynamicText.extra-offset = #'(3.4 . -1.1 )
 posScriptBX = \once \override TupletNumber.extra-offset = #'(1.7 . -11.3)
 posScriptBY = \once \override TupletNumber.extra-offset = #'(1.7 . 9.6 )
 posScriptBZ = {
-          \once \override TextScript.avoid-slur = #'inside
-          \once \override TextScript.outside-staff-priority = ##f
-          \once \override TextScript.extra-offset = #'( 0 . -1.4 ) }
+  \once \override TextScript.avoid-slur = #'inside
+  \once \override TextScript.outside-staff-priority = ##f
+  \once \override TextScript.extra-offset = #'( 0 . -1.4 )
+}
 posScriptCA = \once \override TextScript.extra-offset = #'(-4 . 0.2)
 posScriptCB = \once \override TextScript.extra-offset = #'(22.2 . -9.4)
 posScriptCC = \once \override DynamicText.extra-offset = #'(0.5 . -0.7)
@@ -985,8 +1014,8 @@ posScriptCE = \once \override TextScript.extra-offset = #'(25.2 . 1.7)
 posScriptCF = \once \override Script.extra-offset = #'(0 . 3 )
 posScriptCG = \once \override TupletNumber.extra-offset = #'( 0 . -10.3)
 posScriptCH = {
-        \once \override TextScript.outside-staff-priority = ##f
-        \once \override TextScript.extra-offset = #'( 0 . -10.1)
+  \once \override TextScript.outside-staff-priority = ##f
+  \once \override TextScript.extra-offset = #'( 0 . -10.1)
 }
 posScriptCI = \once \override TextScript.extra-offset = #'( 0 . -1.4)
 posScriptCJ = \once \override TextScript.extra-offset = #'( -4.0 . 7.2)
@@ -1000,9 +1029,9 @@ posScriptCQ = \once \override TextScript.extra-offset = #'( -1.0 . -3.3)
 posScriptCR = \once \override TextScript.extra-offset = #'( 1.5 . -6.9)
 posScriptCS = \once \override TextScript.extra-offset = #'( -10.6 . 3.6)
 posScriptCT = {
-          \once \override TextScript.avoid-slur = #'inside
-          \once \override TextScript.outside-staff-priority = ##f
-          \once \override TextScript.extra-offset = #'(2.0 . -6.95)
+  \once \override TextScript.avoid-slur = #'inside
+  \once \override TextScript.outside-staff-priority = ##f
+  \once \override TextScript.extra-offset = #'(2.0 . -6.95)
 }
 %posScriptBR = \once \override TupletNumber.extra-offset = #'( 0 . -6.2 )
 posScriptCU = \temporary \override Script.extra-offset = #'( 0 . -0.3 )
@@ -1035,38 +1064,39 @@ noPadSpanner = \once \override TextSpanner.padding = 0.0
 noPadPedal = \once \override Staff.SustainPedal.padding = 0.0
 noPadHairp = \once \override Hairpin.padding = 0.0
 noPadDynTxt = {
-            \once \override DynamicText.padding = 0.0
-            \once \override DynamicText.staff-padding = 0.0
+  \once \override DynamicText.padding = 0.0
+  \once \override DynamicText.staff-padding = 0.0
 }
 
 setOttavaStyle = \set Staff.ottavation = #"8"
 posOttavaA = {
-       \setOttavaStyle
-       \override Staff.OttavaBracket.avoid-slur = #'inside
-       \override Staff.OttavaBracket.outside-staff-priority = ##f
+  \setOttavaStyle
+  \override Staff.OttavaBracket.avoid-slur = #'inside
+  \override Staff.OttavaBracket.outside-staff-priority = ##f
 }
 posOttavaB = {
   \setOttavaStyle
-  %Pierre Perol-Schneider's angled ottava contribution
+  % https://wiki.lilypond.community/wiki/Modifying_the_ottava_spanner_slope
   \once \override Staff.OttavaBracket.stencil = #ly:line-spanner::print
   \once \override Staff.OttavaBracket.bound-details =
-    #`((left . ((Y . 0)
-                (attach-dir . ,LEFT)
-                (padding . 0)
-                (stencil-align-dir-y . ,CENTER)))
-       (right . ((Y . 3)
-                 (padding . 0)
-                 (attach-dir . ,RIGHT)
-                 (text . ,(make-draw-dashed-line-markup (cons 0 -1.2))))))
+  #`((left . ((Y . 0)
+              (attach-dir . ,LEFT)
+              (padding . 0)
+              (stencil-align-dir-y . ,CENTER)))
+     (right . ((Y . 4.0) ; Change the number here
+                         (padding . 0)
+                         (attach-dir . ,RIGHT)
+                         (text . ,(make-draw-dashed-line-markup
+                                   (cons 0 -1.2))))))
   \once \override Staff.OttavaBracket.left-bound-info =
-     #ly:line-spanner::calc-left-bound-info-and-text
+  #ly:horizontal-line-spanner::calc-left-bound-info-and-text
   \once \override Staff.OttavaBracket.right-bound-info =
-     #ly:line-spanner::calc-right-bound-info
+  #ly:horizontal-line-spanner::calc-right-bound-info
 }
 posOttavaC = { \alterBroken staff-padding #'( 4.5 5.7 ) Staff.OttavaBracket }
-posOttavaD = { 
-         \setOttavaStyle
-         \once \override Staff.OttavaBracket.staff-padding = 5.7
+posOttavaD = {
+  \setOttavaStyle
+  \once \override Staff.OttavaBracket.staff-padding = 5.7
 }
 posOttavaE = {\alterBroken staff-padding #'( 4.5 3.8 ) Staff.OttavaBracket }
 
@@ -1080,7 +1110,7 @@ hideClef = \once \omit Staff.Clef
 %---------Pavel's snippet from LSR to change clef at beginning of staff
 % Append markup in the text property to the grob
 #(define (append-markup grob old-stencil)
-  (ly:stencil-combine-at-edge
+   (ly:stencil-combine-at-edge
     old-stencil X RIGHT (ly:text-interface::print grob)))
 
 trebleToBass = {
@@ -1092,32 +1122,32 @@ trebleToBass = {
   \once \override Staff.TimeSignature.text = \markup {
     \hspace #1.2
     \raise #1
-    \musicglyph #"clefs.F_change"
+    \musicglyph "clefs.F_change"
   }
   \once \override Staff.TimeSignature.stencil = #(lambda (grob)
-    (append-markup grob (ly:time-signature::print grob)))
+                                                   (append-markup grob (ly:time-signature::print grob)))
 }
 
 %-----Janek's squeeze functions
 squeezeNotation = {
-  \override Staff.AccidentalPlacement #'right-padding = #-0.05
-  \override Staff.Accidental #'stencil =
+  \override Staff.AccidentalPlacement.right-padding = #-0.05
+  \override Staff.Accidental.stencil =
   #(lambda (grob)
      (ly:stencil-scale (ly:accidental-interface::print grob) 0.92 1))
-  \override Staff.NoteHead #'stencil =
+  \override Staff.NoteHead.stencil =
   #(lambda (grob)
      (ly:stencil-scale (ly:note-head::print grob) 0.96 1.02))
 }
 squeezeNotationTwo = {
-  \override Staff.AccidentalPlacement #'right-padding = #-0.05
+  \override Staff.AccidentalPlacement.right-padding = #-0.05
 }
 squeezeNotationTre = {
-  \override Staff.AccidentalPlacement #'right-padding = #-0.15
-  \override Staff.AccidentalPlacement #'left-padding = #-0.15
-  \override Staff.Accidental #'stencil =
+  \override Staff.AccidentalPlacement.right-padding = #-0.15
+  \override Staff.AccidentalPlacement.left-padding = #-0.15
+  \override Staff.Accidental.stencil =
   #(lambda (grob)
      (ly:stencil-scale (ly:accidental-interface::print grob) 0.92 1))
-  \override Staff.NoteHead #'stencil =
+  \override Staff.NoteHead.stencil =
   #(lambda (grob)
      (ly:stencil-scale (ly:note-head::print grob) 0.96 1.02))
 }
@@ -1131,41 +1161,41 @@ shortLedgers = {
   \temporary \override Staff.LedgerLineSpanner.minimum-length-fraction = #0.14
 }
 setShortLedgers = {
-                % When using mid-bar, need to uncomment line below
-                %\once\hide Staff.BarLine \bar "|"
-                \stopStaff
-                \startStaff
-                \shortLedgers
-                %\bar "|"
+  % When using mid-bar, need to uncomment line below
+  %\once\hide Staff.BarLine \bar "|"
+  \stopStaff
+  \startStaff
+  \shortLedgers
+  %\bar "|"
 }
-revShortLedgers = { 
-                  % When using mid-bar, need to uncomment line below
-                %\once\hide Staff.BarLine \bar "|"
-                \stopStaff
-                \startStaff
-                \undo \shortLedgers
-                %\bar "|"
+revShortLedgers = {
+  % When using mid-bar, need to uncomment line below
+  %\once\hide Staff.BarLine \bar "|"
+  \stopStaff
+  \startStaff
+  \undo \shortLedgers
+  %\bar "|"
 }
-  
+
 
 chordMarkupA = \markup {
   \score {
-     \new Staff \with {
-         \remove "Staff_symbol_engraver"
-         \remove "Clef_engraver"
-         \remove "Key_engraver"
-         \remove "Time_signature_engraver"
-     }
-     {
-        \override Staff.AccidentalPlacement #'right-padding = #-0.05
-        \override Staff.Accidental #'stencil =
-            #(lambda (grob)
-            (ly:stencil-scale (ly:accidental-interface::print grob) 0.92 1))
-        \override Staff.NoteHead #'stencil =
-            #(lambda (grob)
-            (ly:stencil-scale (ly:note-head::print grob) 0.96 1.02))
-        \key g \minor <dis''b'!a'>4
-     }
-     \layout { }
+    \new Staff \with {
+      \remove "Staff_symbol_engraver"
+      \remove "Clef_engraver"
+      \remove "Key_engraver"
+      \remove "Time_signature_engraver"
+    }
+    {
+      \override Staff.AccidentalPlacement.right-padding = #-0.05
+      \override Staff.Accidental.stencil =
+      #(lambda (grob)
+         (ly:stencil-scale (ly:accidental-interface::print grob) 0.92 1))
+      \override Staff.NoteHead.stencil =
+      #(lambda (grob)
+         (ly:stencil-scale (ly:note-head::print grob) 0.96 1.02))
+      \key g \minor <dis''b'!a'>4
+    }
+    \layout { }
   }
 }

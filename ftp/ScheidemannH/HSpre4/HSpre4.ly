@@ -10,20 +10,19 @@
   opus = "WV 32"
   source = "Baerenreiter"
   composer = "Heinrich Scheidemann (ca. 1595-1663)"
-  copyright = "Public Domain"
+  license = "CC0-1.0"
   mutopiatitle = "Praeambulum no. 4 in d"
   mutopiacomposer = "ScheidemannH"
   mutopiaopus = "WV 32"
   mutopiainstrument = "Organ"
   style = "Renaissance"
-  copyright = "Public Domain"
   maintainer = "Tim Knigge"
   maintainerEmail = "tim@asset-control.com"
-  lastupdated = "2005/Jan/02"
+  lastupdated = "2005-01-02"
 
   footer = "Mutopia-2005/01/02-133"
   tagline = "\\raisebox{10mm}{\\parbox{188mm}{\\quad\\small\\noindent " + \footer + " \\hspace{\\stretch{1}} This music is part of the Mutopia project: \\hspace{\\stretch{1}} \\texttt{http://www.MutopiaProject.org/}\\\\ \\makebox[188mm][c]{It has been typeset and placed in the public domain by " + \maintainer + ".} \\makebox[188mm][c]{Unrestricted modification and redistribution is permitted and encouraged---copy this music and share it!}}}"
-}  
+}
 
 #(set-global-staff-size 20)
 \include "nederlands.ly"
@@ -140,7 +139,7 @@ bass = \context Voice = "four"  \relative c {
   \clef bass
   \stemDown \tieDown \slurDown
   \set Staff.midiInstrument = "church organ"
-  
+
   d1 |
   g,~ |
   g4 a bes c |
@@ -172,25 +171,24 @@ bass = \context Voice = "four"  \relative c {
   <<
     \context PianoStaff <<
       \set PianoStaff.followVoice = ##t
-      \context Staff = "treble" << 
-        \global 
+      \context Staff = "treble" <<
+        \global
         \soprano
         \alto
-	    >>	
+      >>
       \context Staff = "bass" <<
-        \global 
+        \global
         \tenor
-      >>   
+      >>
     >>
     \context Staff = "pedal" <<
-      \global 
+      \global
       \set Staff.minimumVerticalExtent = #'(-2 . 2)
       \bass
-    >>   
+    >>
   >>
   \midi {
     \tempo 4 = 90
   }
   \layout { linewidth = 19.0\cm }
 }
-

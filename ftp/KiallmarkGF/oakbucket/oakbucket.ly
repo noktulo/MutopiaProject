@@ -10,7 +10,7 @@
   opus = "1826"
   source = ""
   style = "Song"
-  license = "Public Domain"
+  license = "CC0-1.0"
   enteredby = "Stan Sanderson"
   maintainer = "Stan Sanderson"
   maintainerEmail = "physinfoman@ameritech.net"

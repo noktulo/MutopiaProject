@@ -11,7 +11,7 @@
   mutopiainstrument = "Guitar"
   mutopiacomposer = "SanzG"
   style = "Classical"
-  license = "Public Domain"
+  license = "CC0-1.0"
 
   mutopiaopus = " "
   mutopiastyle = "Classical"

@@ -15,7 +15,7 @@
   maintainer = "Anonymous"
   mutopiacomposer = "AbtF"
   mutopiainstrument = "Voice, Piano"
-  license = "Public Domain"
+  license = "CC0-1.0"
   source = "Practical Singing Tutor for All Voices, G.Schirmer, 1892. Ed: Max Spicker"
   moreinfo = "IMSLP-39796, PDF page 84.\nSee also: Франц АБТ / ШКОЛА ПЕНИЯ / Избранные / упражнения / для низких голосов / в сопровождении / фортепиано / Составитель Г. ТИЦ / ИЗДАТЕЛЬСТВО МУЗЫКА • МОСКВА 1965"
   style=Romantic
@@ -46,7 +46,7 @@ voice = \relative c' {
   e2^>\!) r |
   g2\p\<( a |
 
-    \barNumberCheck 6
+  \barNumberCheck 6
 
   b1\!) |
   \breathe a2\>( g4 fis\! |
@@ -54,7 +54,7 @@ voice = \relative c' {
   g2( a4 b |
   c2.) \breathe b8( a |
 
-    \barNumberCheck 11
+  \barNumberCheck 11
 
   g2\> f |
   e2\!) r |
@@ -86,7 +86,7 @@ upper = \relative c' {
   <c e>4 g c e) |
   <e g>4( c <g' a> e) |
 
-    \barNumberCheck 6
+  \barNumberCheck 6
 
   <g b>4( d g b) |
   <c, a'>2( <b g'>4 <ais fis'> |
@@ -94,7 +94,7 @@ upper = \relative c' {
   \tightenSlur <b f' g>4( g <d' f g> g, |
   <c e g>4 g c e) |
 
-    \barNumberCheck 11
+  \barNumberCheck 11
 
   \tightenSlur \shape #'((0 . 0) (0 . 0) (0 . -0.75) (0 . 0)) Slur g4( b, d f |
   e4 e, c' e) |
@@ -111,7 +111,7 @@ lower = \relative c {
   c2) r |
   c2( cis |
 
-    \barNumberCheck 6
+  \barNumberCheck 6
 
   d1) |
   d,4 d' d, d' |
@@ -119,7 +119,7 @@ lower = \relative c {
   g,1 |
   g1 |
 
-    \barNumberCheck 11
+  \barNumberCheck 11
 
   g2( gis |
   a1) |
