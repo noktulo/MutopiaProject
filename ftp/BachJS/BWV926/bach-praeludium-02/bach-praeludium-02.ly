@@ -7,14 +7,12 @@
   opus = 	"BWV 926"
   composer =	"Johann Sebastian Bach (1685-1750)"
 
-  mutopiatitle =      "Praeludium 2"
   mutopiacomposer =   "BachJS"
-  mutopiaopus =       "BWV 926"
   mutopiainstrument = "Harpsichord, Piano, Clavichord"
   date = 	      "1720"
   source =		"Bach-Gesellschaft"
   style =		"Baroque"
-  copyright = 		"Public Domain"
+  license = 		"CC0-1.0"
   maintainer = 		"Allen Garvin"
 
   footer = "Mutopia-2009/02/22-69"

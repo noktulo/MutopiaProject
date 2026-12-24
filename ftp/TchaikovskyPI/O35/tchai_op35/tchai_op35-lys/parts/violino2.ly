@@ -4,18 +4,16 @@
 \include "../header.ily"
 
 \header {
-    instrument = "Violino II"
+  instrument = "Violino II"
 }
 
-basedir = "../"
-mvmt = "mvmt1"
-\include #(string-append basedir mvmt "/violino2.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt1/violino2.ily"
+\include "../mvmt1/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt1/header.ily"
   \score {
-  \context Staff = "violino2"
+    \context Staff = "violino2"
     <<
       \barlines
       \theSecondViolins
@@ -23,14 +21,13 @@ mvmt = "mvmt1"
   }
 }
 
-mvmt = "mvmt2"
-\include #(string-append basedir mvmt "/violino2.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt2/violino2.ily"
+\include "../mvmt2/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt2/header.ily"
   \score {
-  \context Staff = "violino2"
+    \context Staff = "violino2"
     <<
       \barlines
       \theSecondViolins
@@ -38,18 +35,16 @@ mvmt = "mvmt2"
   }
 }
 
-mvmt = "mvmt3"
-\include #(string-append basedir mvmt "/violino2.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt3/violino2.ily"
+\include "../mvmt3/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt3/header.ily"
   \score {
-  \context Staff = "violino2"
+    \context Staff = "violino2"
     <<
       \barlines
       \theSecondViolins
     >>
   }
 }
-

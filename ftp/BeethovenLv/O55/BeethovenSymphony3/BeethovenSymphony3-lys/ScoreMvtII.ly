@@ -1,25 +1,25 @@
 \version "2.12.2"
 
-\include "Flute1MvtII.lyi"
-\include "Flute2MvtII.lyi"
-\include "CelloMvtII.lyi"
-\include "Oboe1MvtII.lyi"
-\include "Oboe2MvtII.lyi"
-\include "Violin1MvtII.lyi"
-\include "Violin2MvtII.lyi"
-\include "Horn1MvtII.lyi"
-\include "Horn2MvtII.lyi"
-\include "Horn3MvtII.lyi"
-\include "Bassoon1MvtII.lyi"
-\include "Bassoon2MvtII.lyi"
-\include "ViolaMvtII.lyi"
-\include "Clarinet1MvtII.lyi"
-\include "Clarinet2MvtII.lyi"
-\include "TimpaniMvtII.lyi"
-\include "BassMvtII.lyi"
-\include "Trumpet1MvtII.lyi"
-\include "Trumpet2MvtII.lyi"
-\include "defs.lyi"
+\include "Flute1MvtII.ily"
+\include "Flute2MvtII.ily"
+\include "CelloMvtII.ily"
+\include "Oboe1MvtII.ily"
+\include "Oboe2MvtII.ily"
+\include "Violin1MvtII.ily"
+\include "Violin2MvtII.ily"
+\include "Horn1MvtII.ily"
+\include "Horn2MvtII.ily"
+\include "Horn3MvtII.ily"
+\include "Bassoon1MvtII.ily"
+\include "Bassoon2MvtII.ily"
+\include "ViolaMvtII.ily"
+\include "Clarinet1MvtII.ily"
+\include "Clarinet2MvtII.ily"
+\include "TimpaniMvtII.ily"
+\include "BassMvtII.ily"
+\include "Trumpet1MvtII.ily"
+\include "Trumpet2MvtII.ily"
+\include "defs.ily"
 
 #(set-global-staff-size 14)
 %#(set-default-paper-size "a3")
@@ -28,7 +28,7 @@ instrument = "Orchestra"
 
 \book
 {
-  \include "Header.lyi"
+  \include "Header.ily"
   \score
   {
     <<
@@ -58,8 +58,11 @@ instrument = "Orchestra"
         {
           #(set-accidental-style 'modern)
           \set Staff.instrumentName = \markup {
-            \column { "Clarinets"
-                      \line { "in B" \smaller \flat} } }
+            \column {
+              "Clarinets"
+              \line { "in B" \smaller \flat}
+            }
+          }
           \set Staff.shortInstrumentName = "Cl."
           <<
             \new Voice {\voiceOne \dynamicUp \keepWithTag #'score \clarinetOneMvtII}
@@ -83,8 +86,11 @@ instrument = "Orchestra"
         {
           #(set-accidental-style 'modern)
           \set Staff.instrumentName = \markup {
-            \column { "Horns I,II"
-                      \line { "in C" } } }
+            \column {
+              "Horns I,II"
+              \line { "in C" }
+            }
+          }
           \set Staff.shortInstrumentName = "Hn."
           <<
             \new Voice {\voiceOne \dynamicUp \keepWithTag #'score \hornOneMvtII}
@@ -95,8 +101,11 @@ instrument = "Orchestra"
         {
           #(set-accidental-style 'modern)
           \set Staff.instrumentName = \markup {
-            \column { "Horn III"
-                      \line { "in E" \smaller \flat} } }
+            \column {
+              "Horn III"
+              \line { "in E" \smaller \flat}
+            }
+          }
           \set Staff.shortInstrumentName = "Hn.III"
           \hornThreeMvtII
         }
@@ -104,8 +113,11 @@ instrument = "Orchestra"
         {
           #(set-accidental-style 'modern)
           \set Staff.instrumentName = \markup {
-            \column { "Trumpets"
-                      \line { "in C" } } }
+            \column {
+              "Trumpets"
+              \line { "in C" }
+            }
+          }
           \set Staff.shortInstrumentName = "Tr."
           <<
             \new Voice {\voiceOne \dynamicUp \keepWithTag #'score \trumpetOneMvtII}
@@ -253,4 +265,3 @@ instrument = "Orchestra"
     }
   }
 }
-

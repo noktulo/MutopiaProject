@@ -6,17 +6,17 @@ global = \includeNotes #"global"
     \lyricStaff \markup "Cleopatra." <<
       \keepWithTag #'partUp \global
       { R4.*10 }
-      \cleopatra \includeNotes #"cleopatra" 
+      \cleopatra \includeNotes #"cleopatra"
     >> \includeLyrics #"cleopatra-lyrics"
     \new Staff \with {
       fontSize = #-2
-      \override StaffSymbol #'staff-space = #(magstep -2)
+      \override StaffSymbol.staff-space = #(magstep -2)
     } <<
       \notemode {
         \time 3/8
         \key c \minor
         \clef treble
-        \once \override TextScript #'padding = #2
+        \once \override TextScript.padding = #2
         s4^"Oboe"
       }
       \includeNotes #"oboe"
@@ -26,7 +26,7 @@ global = \includeNotes #"global"
         \keepWithTag #'() \global
         \clef treble
         \set Staff.printPartCombineTexts = ##f
-        \partcombine \includeNotes #"violino1" \includeNotes #"violino2"
+        \partCombine \includeNotes #"violino1" \includeNotes #"violino2"
       >>
       \new Staff <<
         \keepWithTag #'partDown \global

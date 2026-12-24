@@ -6,17 +6,15 @@
         \skip 1*25 \skip 4
         \context Staff = "tutti" <<
           \set Staff.alignAboveContext = #"sesto"
-          \set Staff.voltaOnThisStaff = ##t
           \keepWithTag #'() \global
           \includeNotes #"tutti"
-        >>   
+        >>
       }
       \lyricStaffWithName #'("sesto" "Sesto.") <<
         \keepWithTag #'(full up) \global
-        \sesto \includeNotes #"sesto" 
+        \sesto \includeNotes #"sesto"
         {
           \skip 1*25 \skip 4 \bar "" \break
-          \set Staff.voltaOnThisStaff = ##f
         }
       >> \includeLyrics #"sesto-lyrics"
     >>
@@ -26,7 +24,6 @@
       \clef bass \includeNotes #"bassi"
     >>
   >>
-  \header { breakbefore = #(break-before?) }
   \layout { #(define tweak-key (*current-piece*)) }
   \midi { \tempo 4 = 60 }
 }

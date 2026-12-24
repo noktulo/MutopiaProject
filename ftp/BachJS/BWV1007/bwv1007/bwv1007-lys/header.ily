@@ -6,7 +6,6 @@
   composer = "Johann Sebastian Bach"
   enteredby = "Andreas Scherer"
 
-  mutopiatitle = "Suite 1 for Cello Solo"
   mutopiacomposer = "BachJS"
   mutopiaopus = "BWV1007"
   mutopiainstrument = "Cello"
@@ -14,8 +13,8 @@
   style = "Baroque"
   maintainer = "Andreas Scherer"
   maintainerEmail = "andreas_mutopia@freenet.de"
-  lastupdated = "2017/Nov/05"
-  license = "Public Domain"
+  lastupdated = "2017-11-05"
+  license = "CC0-1.0"
 
   moreinfo = "A transposition for viola is available in the source collection."
 

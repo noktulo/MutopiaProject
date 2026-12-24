@@ -6,18 +6,16 @@
 #(ly:set-option 'relative-includes #t)
 
 \header {
-    instrument = "Violino Solo"
+  instrument = "Violino Solo"
 }
 
-basedir = "../"
-mvmt = "mvmt1"
-\include #(string-append basedir mvmt "/solo.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt1/solo.ily"
+\include "../mvmt1/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt1/header.ily"
   \score {
-  \context Staff = "vs"
+    \context Staff = "vs"
     <<
       \barlines
       \theSolo
@@ -25,14 +23,13 @@ mvmt = "mvmt1"
   }
 }
 
-mvmt = "mvmt2"
-\include #(string-append basedir mvmt "/solo.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt2/solo.ily"
+\include "../mvmt2/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt2/header.ily"
   \score {
-  \context Staff = "vs"
+    \context Staff = "vs"
     <<
       \barlines
       \theSolo
@@ -40,18 +37,16 @@ mvmt = "mvmt2"
   }
 }
 
-mvmt = "mvmt3"
-\include #(string-append basedir mvmt "/solo.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt3/solo.ily"
+\include "../mvmt3/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt3/header.ily"
   \score {
-  \context Staff = "vs"
+    \context Staff = "vs"
     <<
       \barlines
       \theSolo
     >>
   }
 }
-

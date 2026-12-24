@@ -1,13 +1,13 @@
 %% Recit. Cleopatra: Voi, che mie fide ancelle
 \score {
   \new OrchestraStaffGroup <<
-    \new InstrumentStaffGroup << 
+    \new InstrumentStaffGroup <<
       \instrStaff \markup Oboe <<
-        \override Score.VerticalAxisGroup #'remove-first = ##t
+        \override Score.VerticalAxisGroup.remove-first = ##t
         \keepWithTag #'up \global
         \clef treble \includeNotes #"oboe"
       >>
-      \new InnerStaffGroup <<
+      \new StaffGroup <<
         \instrStaff \markup "Violino I." <<
           \keepWithTag #'upB \global
           { s4.*10 s4 s2._"(senza Oboe.)" }
@@ -24,7 +24,7 @@
       >>
       \lyricStaff \markup "" <<
         \keepWithTag #'cleopatra \global
-        \cleopatra \includeNotes #"cleopatra" 
+        \cleopatra \includeNotes #"cleopatra"
       >> \includeLyrics #"cleopatra-lyrics"
     >>
     \instrStaff \markup Bassi. <<
@@ -36,18 +36,17 @@
   >>
   \header {
     scene = "SCENA VII."
-    scenedescr = \markup \center-align {
+    scenedescr = \markup \center-column {
       \line { Appartamento di Cleopatra. }
       \line { \smallCaps Cleopatra (con guardie) frà le sue damigelle, }
       \line { che piangono, e poi \smallCaps Cesare con soldati. }
     }
-    breakbefore = #(break-before?)
   }
-  \layout { 
+  \layout {
     \context {
-      \RemoveEmptyStaffContext
-      \consists "Mark_engraver" 
-    } 
+      \Staff \RemoveEmptyStaves
+      \consists "Mark_engraver"
+    }
     #(define tweak-key (*current-piece*))
   }
   \midi { \tempo 4 = 80 }

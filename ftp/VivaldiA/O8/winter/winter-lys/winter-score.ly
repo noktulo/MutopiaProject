@@ -1,4 +1,4 @@
-\version "2.12.3"
+\version "2.26.0"
 \include "winter1.ly"
 \include "winter1a.ly"
 \include "winter1b.ly"
@@ -23,203 +23,194 @@
 
 % part=x
 %% score-only settings
-	#(set-global-staff-size 18)  % or bigger paper for score?
-\paper {
-	ragged-bottom = ##t
-}
+#(set-global-staff-size 18)  % or bigger paper for score?
 % end
 
-\score {<<
-	\set Score.skipBars = ##t
-	% doesn't change mark size?
-	%\override Score.RehearsalMark   #'font-size = #10
-% part=solo
-	\new Staff = "solo" 
-	\with { \consists Mark_engraver }
-	<<
-		\set Staff.instrumentName = \markup { \column { "Violino" "Principale" } }
-		\set Staff.midiInstrument = "violin"
-		\ViolinoPrincipaleWinterOne
-		\SonnetWinterOne
-	>>
-% end
-% part=1violin
-	\context Staff = "violinone" <<
-		\set Staff.instrumentName = \markup { \column { "Violino" "Primo" } }
-		\set Staff.midiInstrument = "violin"
-		\ViolinoPrimoWinterOne
-	>>
-% end
-% part=2violin
-	\context Staff = "violintwo" <<
-		\set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
-		\set Staff.midiInstrument = "violin"
-		\ViolinoSecondoWinterOne
-	>>
-% end
-% part=viola
-	\context Staff = "viola" <<
-		\set Staff.instrumentName = \markup { \column { "Alto" "Viola" } }
-		\set Staff.midiInstrument = "viola"
-		\AltoViolaWinterOne
-	>>
-% end
-% part=cello
-	\context Staff = "cello" <<
-		\set Staff.instrumentName = \markup { \column { "Organo e" "Violoncello" } }
-		\set Staff.midiInstrument = "cello"
-		\FiguredBassWinterOne
-		\VioloncelloWinterOne
-	>>
-% end
->>
-% part=x
-	
+\score {
+  <<
+    \set Score.skipBars = ##t
+    % doesn't change mark size?
+    %\override Score.RehearsalMark.font-size = #10
+    % part=solo
+    \new Staff = "solo"
+    \with { \consists Mark_engraver }
+    <<
+      \set Staff.instrumentName = \markup { \column { "Violino" "Principale" } }
+      \set Staff.midiInstrument = "violin"
+      \ViolinoPrincipaleWinterOne
+      \SonnetWinterOne
+    >>
+    % end
+    % part=1violin
+    \context Staff = "violinone" <<
+      \set Staff.instrumentName = \markup { \column { "Violino" "Primo" } }
+      \set Staff.midiInstrument = "violin"
+      \ViolinoPrimoWinterOne
+    >>
+    % end
+    % part=2violin
+    \context Staff = "violintwo" <<
+      \set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
+      \set Staff.midiInstrument = "violin"
+      \ViolinoSecondoWinterOne
+    >>
+    % end
+    % part=viola
+    \context Staff = "viola" <<
+      \set Staff.instrumentName = \markup { \column { "Alto" "Viola" } }
+      \set Staff.midiInstrument = "viola"
+      \AltoViolaWinterOne
+    >>
+    % end
+    % part=cello
+    \context Staff = "cello" <<
+      \set Staff.instrumentName = \markup { \column { "Organo e" "Violoncello" } }
+      \set Staff.midiInstrument = "cello"
+      \FiguredBassWinterOne
+      \VioloncelloWinterOne
+    >>
+    % end
+  >>
+  % part=x
+
   \midi {
+    \tempo 4 = 140
+  }
+
+
+  % end
+  \layout {
+    % part=solo
     \context {
       \Score
-      tempoWholesPerMinute = #(ly:make-moment 140 4)
-      }
+      \remove Mark_engraver
     }
-
-
-% end
-  \layout {
-% part=solo
-    \context {
-	\Score
-	\remove Mark_engraver 
-    }
-% end
+    % end
   }
-	\header { piece = "Allegro non Molto" }
+  \header { piece = "Allegro non Molto" }
 }
 
-\score {<<
-	\set Score.skipBars = ##t
-% part=solo
-	\new Staff = "solo" 
-	\with { \consists Mark_engraver }
-	<<
-		\set Staff.instrumentName = \markup { \column { "Violino" "Principale" } }
-		\set Staff.midiInstrument = "violin"
-		\ViolinoPrincipaleWinterTwo
-		\SonnetWinterTwo
-	>>
-% end
-% part=1violin
-	\context Staff = "violinone" <<
-		\set Staff.instrumentName = \markup { \column { "Violino" "Primo" } }
-		\set Staff.midiInstrument = "violin"
-		\ViolinoPrimoWinterTwo
-	>>
-% end
-% part=2violin
-	\context Staff = violintwo<<
-		\set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
-		\set Staff.midiInstrument = "violin"
-		\ViolinoSecondoWinterTwo
-	>>
-% end
-% part=viola
-	\context Staff = "viola" <<
-		\set Staff.instrumentName = \markup { \column { "Alto" "Viola" } }
-		\set Staff.midiInstrument = "viola"
-		\AltoViolaWinterTwo
-	>>
-% end
-% part=cello
-	\context Staff = "cello" <<
-		\set Staff.instrumentName = \markup { \column { "Organo e" "Violoncello" } }
-		\set Staff.midiInstrument = "cello"
-		\FiguredBassWinterTwo
-		\VioloncelloWinterTwo
-	>>
-% end
->>
-% part=x
-	
+\score {
+  <<
+    \set Score.skipBars = ##t
+    % part=solo
+    \new Staff = "solo"
+    \with { \consists Mark_engraver }
+    <<
+      \set Staff.instrumentName = \markup { \column { "Violino" "Principale" } }
+      \set Staff.midiInstrument = "violin"
+      \ViolinoPrincipaleWinterTwo
+      \SonnetWinterTwo
+    >>
+    % end
+    % part=1violin
+    \context Staff = "violinone" <<
+      \set Staff.instrumentName = \markup { \column { "Violino" "Primo" } }
+      \set Staff.midiInstrument = "violin"
+      \ViolinoPrimoWinterTwo
+    >>
+    % end
+    % part=2violin
+    \context Staff = violintwo<<
+      \set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
+      \set Staff.midiInstrument = "violin"
+      \ViolinoSecondoWinterTwo
+    >>
+    % end
+    % part=viola
+    \context Staff = "viola" <<
+      \set Staff.instrumentName = \markup { \column { "Alto" "Viola" } }
+      \set Staff.midiInstrument = "viola"
+      \AltoViolaWinterTwo
+    >>
+    % end
+    % part=cello
+    \context Staff = "cello" <<
+      \set Staff.instrumentName = \markup { \column { "Organo e" "Violoncello" } }
+      \set Staff.midiInstrument = "cello"
+      \FiguredBassWinterTwo
+      \VioloncelloWinterTwo
+    >>
+    % end
+  >>
+  % part=x
+
   \midi {
+    \tempo 4 = 46
+  }
+
+
+  % end
+  \layout {
+    % part=solo
     \context {
       \Score
-      tempoWholesPerMinute = #(ly:make-moment 46 4)
-      }
+      \remove Mark_engraver
     }
-
-
-% end
-  \layout {
-% part=solo
-    \context {
-	\Score
-	\remove Mark_engraver 
-    }
-% end
+    % end
   }
-	\header { piece = "Largo" }
+  \header { piece = "Largo" }
 }
 
-\score {<<
-	\set Score.skipBars = ##t
-% part=solo
-	\override Score.PaperColumn #'keep-inside-line = ##t
-	\new Staff = "solo" 
-	\with { \consists Mark_engraver }
-	<<
-		\set Staff.instrumentName = \markup { \column { "Violino" "Principale" } }
-		\set Staff.midiInstrument = "violin"
-		\ViolinoPrincipaleWinterThree
-		\SonnetWinterThree
-	>>
-% end
-% part=1violin
-	\context Staff = "violinone" <<
-		\set Staff.instrumentName = \markup { \column { "Violino" "Primo" } }
-		\set Staff.midiInstrument = "violin"
-		\ViolinoPrimoWinterThree
-	>>
-% end
-% part=2violin
-	\context Staff = "violintwo" <<
-		\set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
-		\set Staff.midiInstrument = "violin"
-		\ViolinoSecondoWinterThree
-	>>
-% end
-% part=viola
-	\context Staff = "viola" <<
-		\set Staff.instrumentName = \markup { \column { "Alto" "Viola" } }
-		\set Staff.midiInstrument = "viola"
-		\AltoViolaWinterThree
-	>>
-% end
-% part=cello
-	\context Staff = "cello" <<
-		\set Staff.instrumentName = \markup { \column { "Organo e" "Violoncello" } }
-		\set Staff.midiInstrument = "cello"
-		\FiguredBassWinterThree
-		\VioloncelloWinterThree
-	>>
-% end
->>
-% part=x
-	
+\score {
+  <<
+    \set Score.skipBars = ##t
+    % part=solo
+    \override Score.PaperColumn.keep-inside-line = ##t
+    \new Staff = "solo"
+    \with { \consists Mark_engraver }
+    <<
+      \set Staff.instrumentName = \markup { \column { "Violino" "Principale" } }
+      \set Staff.midiInstrument = "violin"
+      \ViolinoPrincipaleWinterThree
+      \SonnetWinterThree
+    >>
+    % end
+    % part=1violin
+    \context Staff = "violinone" <<
+      \set Staff.instrumentName = \markup { \column { "Violino" "Primo" } }
+      \set Staff.midiInstrument = "violin"
+      \ViolinoPrimoWinterThree
+    >>
+    % end
+    % part=2violin
+    \context Staff = "violintwo" <<
+      \set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
+      \set Staff.midiInstrument = "violin"
+      \ViolinoSecondoWinterThree
+    >>
+    % end
+    % part=viola
+    \context Staff = "viola" <<
+      \set Staff.instrumentName = \markup { \column { "Alto" "Viola" } }
+      \set Staff.midiInstrument = "viola"
+      \AltoViolaWinterThree
+    >>
+    % end
+    % part=cello
+    \context Staff = "cello" <<
+      \set Staff.instrumentName = \markup { \column { "Organo e" "Violoncello" } }
+      \set Staff.midiInstrument = "cello"
+      \FiguredBassWinterThree
+      \VioloncelloWinterThree
+    >>
+    % end
+  >>
+  % part=x
+
   \midi {
+    \tempo 4. = 50
+  }
+
+
+  % end
+  \layout {
+    % part=solo
     \context {
       \Score
-      tempoWholesPerMinute = #(ly:make-moment 150 8)
-      }
+      \remove Mark_engraver
     }
-
-
-% end
-  \layout {
-% part=solo
-    \context {
-	\Score
-	\remove Mark_engraver 
-    }
-% end
+    % end
   }
-	\header { piece = "Allegro" }
+  \header { piece = "Allegro" }
 }

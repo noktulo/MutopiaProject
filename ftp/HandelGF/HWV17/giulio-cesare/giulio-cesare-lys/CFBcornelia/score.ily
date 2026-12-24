@@ -5,9 +5,9 @@
       \instrStaff \markup Flauti. <<
         \keepWithTag #'up \global
         \clef treble
-        \includeNotes #"flauti" 
+        \includeNotes #"flauti"
       >>
-      \new InnerStaffGroup <<
+      \new StaffGroup <<
         \instrStaff \markup "Violino I." <<
           \keepWithTag #'() \global
           \clef treble
@@ -21,12 +21,12 @@
         \instrStaff \markup "Viola." <<
           \keepWithTag #'() \global
           \clef alto
-          \includeNotes #"viola" 
+          \includeNotes #"viola"
         >>
       >>
       \lyricStaff \markup "Cornelia." <<
         \keepWithTag #'() \global
-        \cornelia \includeNotes #"cornelia" 
+        \cornelia \includeNotes #"cornelia"
       >> \includeLyrics #"cornelia-lyrics"
     >>
     \instrStaff \markup "Bassi." <<
@@ -36,7 +36,6 @@
       \includeNotes #"bassi"
     >>
   >>
-  \header { breakbefore = #(break-before?) }
   \layout { #(define tweak-key (*current-piece*)) }
   \midi { \tempo 4 = 60 }
 }

@@ -4,18 +4,16 @@
 \include "../header.ily"
 
 \header {
-    instrument = "Corni III/IV in F"
+  instrument = "Corni III/IV in F"
 }
 
-basedir = "../"
-mvmt = "mvmt1"
-\include #(string-append basedir mvmt "/corniF2.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt1/corniF2.ily"
+\include "../mvmt1/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt1/header.ily"
   \score {
-  \context Staff = "corni2"
+    \context Staff = "corni2"
     <<
       \barlines
       \theHornssecond
@@ -25,18 +23,16 @@ mvmt = "mvmt1"
 
 % tacet in second movement
 
-mvmt = "mvmt3"
-\include #(string-append basedir mvmt "/corniF2.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt3/corniF2.ily"
+\include "../mvmt3/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt3/header.ily"
   \score {
-  \context Staff = "corni2"
+    \context Staff = "corni2"
     <<
       \barlines
       \theHornssecond
     >>
   }
 }
-

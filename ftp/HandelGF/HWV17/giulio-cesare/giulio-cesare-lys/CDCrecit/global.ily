@@ -3,7 +3,7 @@
     \time 4/4
     \key c \major
     s1*20
-    \set Score.measureLength = #(ly:make-moment 5 4) s1 s4
+    \set Score.measureLength = #5/4 s1 s4
     \bar "|."
   }
   \tag #'recit {
@@ -13,7 +13,7 @@
     s2. s1 s4
     s2.
     s1 s4 s2.^\markup \scenic \column {
-      "(stende la destra al seno di" 
+      "(stende la destra al seno di"
       "Cornelia, che sdegnosa si ritira.)"
     }
     s2

@@ -1,4 +1,4 @@
-%% 
+%%
 \score {
   \new OrchestraStaffGroup <<
     \new InstrumentStaffGroup <<
@@ -19,7 +19,7 @@
         \keepWithTag #'() \global
         \clef bass \includeNotes #"bassons"
       >>
-      
+
       \lyricStaff \markup Cesare. <<
         \keepWithTag #'() \global
         \cesare \includeNotes #"cesare"
@@ -30,7 +30,6 @@
       \clef bass \includeNotes #"bassi"
     >>
   >>
-  \header { breakbefore = #(break-before?) }
   \layout { #(define tweak-key (*current-piece*)) }
   \midi { \tempo 4 = 120 }
 }

@@ -18,28 +18,28 @@
   source = "Manuscript, late 18th Century"
   %% see http://imslp.org/wiki/Romance_and_Rond%C3%B2_for_Doublebass_and_Orchestra_%28Keyper,_Franz_Joseph%29
   style = "Classical"
-  license = "Public Domain"
+  license = "CC0-1.0"
   maintainer = "Valentin Villenave"
   maintainerEmail = "valentin@villenave.net"
   maintainerWeb = "http://valentin.villenave.net"
   moreInfo = "In addition to the original full score, an original piano transcription is provided."
 
- footer = "Mutopia-2015/12/24-2089"
- copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white \char ##x01C0 \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {\char ##x01C0 \char ##x01C0 }}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " " \char ##x2014 " " \footer}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "public domain " "by the typesetter " \char ##x2014 " free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white \char ##x01C0 }}}
- tagline = ##f
+  footer = "Mutopia-2015/12/24-2089"
+  copyright = \markup {\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0) \right-column {\with-url #"http://www.MutopiaProject.org" {\abs-fontsize #9  "Mutopia " \concat {\abs-fontsize #12 \with-color #white \char ##x01C0 \abs-fontsize #9 "Project "}}}\override #'(font-name . "DejaVu Sans, Bold") \override #'(baseline-skip . 0 ) \center-column {\abs-fontsize #11.9 \with-color #grey \bold {\char ##x01C0 \char ##x01C0 }}\override #'(font-name . "DejaVu Sans,sans-serif") \override #'(baseline-skip . 0) \column { \abs-fontsize #8 \concat {"Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " "by " \maintainer " " \char ##x2014 " " \footer}\concat {\concat {\abs-fontsize #8 { "Placed in the " \with-url #"http://creativecommons.org/licenses/publicdomain" "public domain " "by the typesetter " \char ##x2014 " free to distribute, modify, and perform" }}\abs-fontsize #13 \with-color #white \char ##x01C0 }}}
+  tagline = ##f
 }
 
 
 
 #(define modern-accidentals-style
-  `(Staff ,(make-accidental-rule 'same-octave 0)
-          ,(make-accidental-rule 'any-octave 0)
-          ,(make-accidental-rule 'same-octave 1)
-          context))
+   `(Staff ,(make-accidental-rule 'same-octave 0)
+           ,(make-accidental-rule 'any-octave 0)
+           ,(make-accidental-rule 'same-octave 1)
+           context))
 
 #(define modern-cautionaries-style
-  `(Staff ,(make-accidental-rule 'same-octave 1)
-          ,(make-accidental-rule 'any-octave 1)))
+   `(Staff ,(make-accidental-rule 'same-octave 1)
+           ,(make-accidental-rule 'any-octave 1)))
 
 \paper {
   scoreTitleMarkup = \markup {
@@ -178,7 +178,7 @@ CpIIminB = \relative do' {
   mi8 do4-> si8 la fad si la sol mi mi'16 re do si
   do la si do re do si la si sol la si do si la sol
   la fad sol la si la sol fad sol fad mi red
-  }
+}
 
 CpII = \relative do' {
   \IIglobal

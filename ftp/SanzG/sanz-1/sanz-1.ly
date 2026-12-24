@@ -11,10 +11,9 @@
   mutopiainstrument = "Guitar"
   mutopiacomposer = "SanzG"
   style = "Classical"
-  license = "Public Domain"
+  license = "CC0-1.0"
 
   mutopiaopus = " "
-  mutopiastyle = "Classical"
   mutopiasource = "Not Known"
 
   footer = "Mutopia-2017/11/24-380"

@@ -7,15 +7,13 @@
   instrument = "Contrabasso"
 }
 
-basedir = "../"
-mvmt = "mvmt1"
-\include #(string-append basedir mvmt "/contrabasso.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt1/contrabasso.ily"
+\include "../mvmt1/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt1/header.ily"
   \score {
-  \context Staff = "contrabasso"
+    \context Staff = "contrabasso"
     <<
       \barlines
       \theBass
@@ -23,14 +21,13 @@ mvmt = "mvmt1"
   }
 }
 
-mvmt = "mvmt2"
-\include #(string-append basedir mvmt "/contrabasso.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt2/contrabasso.ily"
+\include "../mvmt2/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt2/header.ily"
   \score {
-  \context Staff = "contrabasso"
+    \context Staff = "contrabasso"
     <<
       \barlines
       \theBass
@@ -38,18 +35,16 @@ mvmt = "mvmt2"
   }
 }
 
-mvmt = "mvmt3"
-\include #(string-append basedir mvmt "/contrabasso.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt3/contrabasso.ily"
+\include "../mvmt3/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt3/header.ily"
   \score {
-  \context Staff = "contrabasso"
+    \context Staff = "contrabasso"
     <<
       \barlines
       \theBass
     >>
   }
 }
-

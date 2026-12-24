@@ -6,7 +6,7 @@
       \includeNotes #"recit"
     >> \includeLyrics #"lyrics"
     \instrStaff \markup "" <<
-      \scoreInit 
+      \scoreInit
       \keepWithTag #'() \global
       \clef bass \includeNotes #"bassi"
       \includeFigures #"figures"
@@ -14,12 +14,16 @@
   >>
   \header {
     scene = "SCENA XI."
-    scenedescr = \markup \center-align {
-      \line { \smallCaps Cornelia, \smallCaps Sesto, ed 
-              \smallCaps Achilla } }
-    breakbefore = #(break-before?)
+    scenedescr = \markup \center-column {
+      \line {
+        \smallCaps Cornelia, \smallCaps Sesto, ed
+        \smallCaps Achilla
+      }
+    }
   }
-  \layout { indent = \smallindent
-            #(define tweak-key (*current-piece*)) }
+  \layout {
+    indent = \smallindent
+    #(define tweak-key (*current-piece*))
+  }
   \midi { \tempo 4 = 120 }
 }

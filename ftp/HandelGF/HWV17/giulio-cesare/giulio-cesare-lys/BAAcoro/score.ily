@@ -2,7 +2,7 @@
 \score {
   \new OrchestraStaffGroup <<
     \new InstrumentStaffGroup <<
-      \new InnerStaffGroup <<
+      \new StaffGroup <<
         \instrStaff \markup \instruments { "Corno I.II." " in A." } <<
           \scoreInit
           \keepWithTag #'(up horn-A) \global
@@ -33,31 +33,35 @@
         \includeNotes #"viola"
       >>
     >>
-    \new InnerChoirStaff <<
+    \new ChoirStaff <<
       \lyricStaff \markup "Durastanti." <<
         \keepWithTag #'other \global
         \clef treble
-        \includeNotes #"soprano" >> \includeLyrics #"soprano-lyrics"
+        \includeNotes #"soprano"
+      >> \includeLyrics #"soprano-lyrics"
       \lyricStaff \markup "Robinson." <<
         \keepWithTag #'other \global
         \clef alto
-        \includeNotes #"alto" >> \includeLyrics #"alto-lyrics"
+        \includeNotes #"alto"
+      >> \includeLyrics #"alto-lyrics"
       \lyricStaff \markup \instruments {
         \smallCaps "Bigongi, e" \smallCaps "Berenstadt."
-      } 
+      }
       <<
         \keepWithTag #'other \global
         \clef tenor
-        \includeNotes #"tenor" >> \includeLyrics #"tenor-lyrics"
-      \lyricStaff \markup \instruments { 
-        \smallCaps "Boschi, e" \smallCaps "Le Guare." 
+        \includeNotes #"tenor"
+      >> \includeLyrics #"tenor-lyrics"
+      \lyricStaff \markup \instruments {
+        \smallCaps "Boschi, e" \smallCaps "Le Guare."
       }
       <<
         \keepWithTag #'other \global
         \clef bass
-        \includeNotes #"bass" >> \includeLyrics #"bass-lyrics"
+        \includeNotes #"bass"
+      >> \includeLyrics #"bass-lyrics"
     >>
-    
+
     \instrStaff \markup "Tutti Bassi." <<
       \keepWithTag #'other \global
       \clef bass
@@ -66,26 +70,27 @@
   >>
 
   \header {
-    act = \markup \column { 
-      \vspace #2
+    act = \markup \column {
+      \combine \null \vspace #2
       "ATTO PRIMO"
-      \vspace #1
+      \combine \null \vspace #1
     }
     scene = \markup \column {
-      "SCENA I." 
-      \vspace #1
+      "SCENA I."
+      \combine \null \vspace #1
     }
-    scenedescr = \markup \center-align { 
+    scenedescr = \markup \center-column {
       \line { Campagna d'Egitto con antico ponte sopra un ramo del Nilo. }
-      \line { \smallCaps {Giulio Cesare} e \smallCaps Curio che passano
-              il ponte con seguito. }
+      \line {
+        \smallCaps {Giulio Cesare} e \smallCaps Curio che passano
+        il ponte con seguito.
+      }
     }
     piece = \markup \column {
-      \vspace #2
+      \combine \null \vspace #2
       "CORO."
-      \vspace #2
+      \combine \null \vspace #2
     }
-    breakbefore = #(break-before?)
   }
 
   \layout { #(define tweak-key (*current-piece*)) }

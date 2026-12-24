@@ -5,11 +5,11 @@
       \instrStaff \markup "Tutti (Violini.)" <<
         \keepWithTag #'up \global
         \clef treble
-        \includeNotes #"tutti" 
+        \includeNotes #"tutti"
       >>
       \lyricStaff \markup "Cesare." <<
         \keepWithTag #'cesare \global
-        \cesare \includeNotes #"cesare" 
+        \cesare \includeNotes #"cesare"
       >> \includeLyrics #"cesare-lyrics"
     >>
     \instrStaff \markup "Bassi." <<
@@ -19,8 +19,9 @@
       \includeNotes #"bassi"
     >>
   >>
-  \header { breakbefore = #(break-before?) }
-  \layout { indent = \largeindent
-            #(define tweak-key (*current-piece*)) }
+  \layout {
+    indent = \largeindent
+    #(define tweak-key (*current-piece*))
+  }
   \midi { \tempo 4 = 120 }
 }

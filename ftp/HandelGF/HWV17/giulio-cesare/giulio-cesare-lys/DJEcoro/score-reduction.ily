@@ -7,7 +7,7 @@ global = \includeNotes #"global"
       \lyricStaff \markup "" <<
         \keepWithTag #'(partUp other with-breaks) \global
         \clef treble
-        \includeNotes #"soprano1" 
+        \includeNotes #"soprano1"
       >> \includeLyrics #"soprano1-lyrics"
       \lyricStaff \markup "" <<
         \keepWithTag #'other \global
@@ -30,7 +30,7 @@ global = \includeNotes #"global"
         \keepWithTag #'other \global
         \clef treble
         \set Staff.printPartCombineTexts = ##f
-        \partcombine \includeNotes #"tutti1" \includeNotes #"tutti2"
+        \partCombine \includeNotes #"tutti1" \includeNotes #"tutti2"
       >>
       \new Staff <<
         \keepWithTag #'other \global

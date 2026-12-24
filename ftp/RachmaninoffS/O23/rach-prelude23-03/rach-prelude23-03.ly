@@ -34,7 +34,7 @@
 
 %% BEWARE! Possible to be rendered with 2.18.x, but for unknown reason
 %% some notes in bar 7 left hand are misaligned.
-\version "2.19.10"
+\version "2.26.0"
 
 %---------------------------------------------------------------------
 %--Paper-size setting must be commented out or deleted upon submission.
@@ -70,7 +70,7 @@
   opus = "Op. 23, No 3"
   date = "1903"
   style = "Romantic"
-  license = "Creative Commons Attribution-ShareAlike 4.0"
+  license = "CC-BY-SA-4.0"
   source = "IMSLP - Muzyka and Gutheil editions"
 
   maintainer = "Abel Cheung"
@@ -80,9 +80,9 @@
   mutopiacomposer = "RachmaninoffS"
   mutopiainstrument = "Piano"
 
- footer = "Mutopia-2014/08/15-1990"
- copyright =  \markup { \override #'(baseline-skip . 0 ) \right-column { \sans \bold \with-url #"http://www.MutopiaProject.org" { \abs-fontsize #9  "Mutopia " \concat { \abs-fontsize #12 \with-color #white \char ##x01C0 \abs-fontsize #9 "Project " } } } \override #'(baseline-skip . 0 ) \center-column { \abs-fontsize #11.9 \with-color #grey \bold { \char ##x01C0 \char ##x01C0 } } \override #'(baseline-skip . 0 ) \column { \abs-fontsize #8 \sans \concat { " Typeset using " \with-url #"http://www.lilypond.org" "LilyPond " \char ##x00A9 " " 2014 " by " \maintainer " " \char ##x2014 " " \footer } \concat { \concat { \abs-fontsize #8 \sans{ " " \with-url #"http://creativecommons.org/licenses/by-sa/4.0/" "Creative Commons Attribution ShareAlike 4.0 International License " \char ##x2014 " free to distribute, modify, and perform" } } \abs-fontsize #13 \with-color #white \char ##x01C0 } } }
- tagline = ##f
+  footer = "Mutopia-2014/08/15-1990"
+  copyright =  \markup { \override #'(baseline-skip . 0 ) \right-column { \sans \bold \with-url "http://www.MutopiaProject.org" { \abs-fontsize #9  "Mutopia " \concat { \abs-fontsize #12 \with-color #white \char ##x01C0 \abs-fontsize #9 "Project " } } } \override #'(baseline-skip . 0 ) \center-column { \abs-fontsize #11.9 \with-color #grey \bold { \char ##x01C0 \char ##x01C0 } } \override #'(baseline-skip . 0 ) \column { \abs-fontsize #8 \sans \concat { " Typeset using " \with-url "http://www.lilypond.org" "LilyPond " \char ##x00A9 " " 2014 " by " \maintainer " " \char ##x2014 " " \footer } \concat { \concat { \abs-fontsize #8 \sans{ " " \with-url "http://creativecommons.org/licenses/by-sa/4.0/" "Creative Commons Attribution ShareAlike 4.0 International License " \char ##x2014 " free to distribute, modify, and perform" } } \abs-fontsize #13 \with-color #white \char ##x01C0 } } }
+  tagline = ##f
 }
 
 %----------- function for adding articulation to all notes
@@ -94,7 +94,7 @@
        (set! tied? #t)))
 
 #(define (add-articulation articulation m)
-   (let ((ar (make-music 'ArticulationEvent 'articulation-type articulation)))
+   (let ((ar (make-music 'ArticulationEvent 'articulation-type (string->symbol articulation))))
      (for-some-music
       (lambda (evt)
         (let ((name    (ly:music-property evt 'name))
@@ -105,14 +105,14 @@
              (if (and (not tied?)
                       (or (ly:duration? (ly:music-property evt 'duration))
                           (memq 'NoteEvent
-                            (map (lambda(x) (ly:music-property x 'name)) es))))
+                                (map (lambda(x) (ly:music-property x 'name)) es))))
                  (ly:music-set-property! evt 'elements (append es (list ar))))
              (set! tied? #f)
              (for-each check-tie es))
             ((NoteEvent)
              (if (not tied?)
                  (ly:music-set-property! evt 'articulations
-                   (append ar-list (list ar))))
+                                         (append ar-list (list ar))))
              (set! tied? #f)
              (for-each check-tie ar-list))
             ((TieEvent) (set! tied? #t))
@@ -121,7 +121,7 @@
       m)))
 
 addArticulation =
-#(define-music-function (parser location articulation mus)
+#(define-music-function (articulation mus)
    (string? ly:music?)
    "Add same articulation to all notes except rests, grace and tied notes"
    (set! tied? #f)
@@ -140,11 +140,11 @@ restoreStemLength = { \revert Stem.length-fraction }
 % staves to be compacted. And padding is too small, so it can stick
 % very close to slurs. Some may confuse with ledger line as well.
 tenutoAlt =
-#(let ((m (make-articulation "tenuto")))
+#(let ((m (make-articulation 'tenuto)))
    (ly:music-set-property! m 'tweaks
-     (acons 'avoid-slur 'outside
-       (acons 'slur-padding 0.4
-         (ly:music-property m 'tweaks))))
+                           (acons 'avoid-slur 'outside
+                                  (acons 'slur-padding 0.4
+                                         (ly:music-property m 'tweaks))))
    m)
 
 %---------- Right hand parts
@@ -490,15 +490,18 @@ RH = \relative c' {
   >> |
 
   \barNumberCheck 67
+  % The groups of four sixteenth notes in bars 67 to 70 are beamed
+  % across the bar lines in both hands, as in the first edition
+  % (A. Gutheil, Moscow, 1904, plate A. 8340 G., page 5).
   \temporary \override Beam.breakable = ##t
-  \set Timing.baseMoment = #(ly:make-moment 1 8)
-  \set Timing.beatStructure = #'(1 2 2 1)
+  \set Timing.beatBase = #1/8
+  \set Timing.beatStructure = 1,2,2,1
   \set Timing.beamExceptions = #'()
   \omitDyn <f,=' a d>8\p
   \transpose c c' \keepWithTag #'first \RHpatternC r8 |
   r8 \keepWithTag #'second \RHpatternC
-  \unset Timing.baseMoment
-  \unset Timing.beatStructure
+  \set Timing.beatBase = #1/4
+  \set Timing.beatStructure = 1,1,1
   \unset Timing.beamExceptions
 
   \barNumberCheck 70
@@ -577,7 +580,8 @@ LHpattern = \relative c {
       \relative c {
         s4 |
         \once \override Rest.whiteout = ##t
-        r4 \omitDyn f--\mf ( \omitDyn e\p ) } \\
+        r4 \omitDyn f--\mf ( \omitDyn e\p )
+      } \\
       \relative c {
         \oneVoice \omitDyn d16--\mp ^( c
         bes -\tweak to-barline ##f \> a \voiceTwo |
@@ -678,13 +682,14 @@ LH = \relative c {
       %% FIXME: default slur / hairpin positions look awkward
       %% though I can't get nice looking hairpin either...
       <<
-        {  %% delicate!
+        {
+          %% delicate!
           s16.-\tweak extra-offset #'( 0 . -5.8)
-              -\tweak height 0.5
-              -\tweak whiteout ##t
-              -\tweak thickness 1.7
-              -\tweak rotation #'(-6 0 0)
-              ^\< s32\!
+          -\tweak height 0.5
+          -\tweak whiteout ##t
+          -\tweak thickness 1.7
+          -\tweak rotation #'(-6 0 0)
+          ^\< s32\!
         }
         { g16 ^( a }
       >>
@@ -818,8 +823,8 @@ LH = \relative c {
       \once \override TupletBracket.padding = 0.5
       \tuplet 3/2 {
         g32 -\tweak X-offset -4
-            -\tweak extra-offset #'(-3.75 . -4.75)
-            -\tweak whiteout ##t ^\ppp
+        -\tweak extra-offset #'(-3.75 . -4.75)
+        -\tweak whiteout ##t ^\ppp
         ( a bes
       } c8. ) c16-- |
       c16\tenutoAlt ( bes g a g8. )
@@ -862,8 +867,8 @@ LH = \relative c {
       \temporary \override Score.RehearsalMark.break-visibility = #begin-of-line-visible
       % FIXME probably end of bar immediately following treble clef change
       % should contain an unconditional small bass clef?
-      \mark \markup{\musicglyph #"clefs.F"} d2.~ |
-      \mark \markup{\musicglyph #"clefs.F"} d2 r4 |
+      \mark \markup{\musicglyph "clefs.F"} d2.~ |
+      \mark \markup{\musicglyph "clefs.F"} d2 r4 |
       \unset squashedPosition
       \revert Score.RehearsalMark.font-size
       \revert Score.RehearsalMark.direction
@@ -918,16 +923,17 @@ LH = \relative c {
     }
     \\
     \relative c {
+      % Beams across the bar lines, as in the right hand
       \temporary \override Beam.breakable = ##t
-      \set Timing.baseMoment = #(ly:make-moment 1 8)
-      \set Timing.beatStructure = #'(1 2 2 1)
+      \set Timing.beatBase = #1/8
+      \set Timing.beatStructure = 1,2,2,1
       \set Timing.beamExceptions = #'()
       \omitDyn <d a'>8\p
       \clef treble \transpose c c' \LHpatternC s8 |
       r8 \LHpatternC
       \revert Beam.breakable
-      \unset Timing.baseMoment
-      \unset Timing.beatStructure
+      \set Timing.beatBase = #1/4
+      \set Timing.beatStructure = 1,1,1
       \unset Timing.beamExceptions
     }
   >>
@@ -987,8 +993,8 @@ Dynamics = {
     s4-\tweak X-offset -2 \mf s8\> s4.\! |
     s2. |
     s4-\tweak X-offset -4
-      -\tweak extra-offset #'(1.5 . -1)
-      -\tweak whiteout ##t \mf
+    -\tweak extra-offset #'(1.5 . -1)
+    -\tweak whiteout ##t \mf
     s8\> s4.\! |
     s2. |
     s8\p s8\< s4\! s4\> |
@@ -1145,4 +1151,3 @@ Dynamics = {
     }
   }
 }
-

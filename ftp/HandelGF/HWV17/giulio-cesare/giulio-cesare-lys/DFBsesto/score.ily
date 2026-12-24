@@ -8,7 +8,7 @@
       >>
       \lyricStaff \markup Sesto. <<
         \keepWithTag #'() \global
-        \sesto \includeNotes #"sesto" 
+        \sesto \includeNotes #"sesto"
       >> \includeLyrics #"sesto-lyrics"
     >>
     \instrStaff \markup Bassi. <<
@@ -18,7 +18,6 @@
       \includeFigures #"figures"
     >>
   >>
-  \header { breakbefore = #(break-before?) }
   \layout { #(define tweak-key (*current-piece*)) }
   \midi { \tempo 4 = 128 }
 }

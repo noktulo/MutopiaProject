@@ -15,9 +15,10 @@
   \header {
     scene = "SCENA XI."
     scenedescr = \markup { \smallCaps Sesto, e \smallCaps Cornelia. }
-    breakbefore = #(break-before?) 
   }
-  \layout { indent = \smallindent
-            #(define tweak-key (*current-piece*)) }
+  \layout {
+    indent = \smallindent
+    #(define tweak-key (*current-piece*))
+  }
   \midi { \tempo 4 = 120 }
 }

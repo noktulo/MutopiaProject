@@ -15,10 +15,10 @@
   >>
   \header {
     scene = "SCENA VII."
-    scenedescr = \markup { 
+    scenedescr = \markup {
       Luogo di delizie. \smallCaps Cleopatra,
-      e poi \smallCaps Cesare. }
-    breakbefore = #(break-before?)
+      e poi \smallCaps Cesare.
+    }
   }
   \layout { #(define tweak-key (*current-piece*)) }
   \midi {\tempo 4 = 120}

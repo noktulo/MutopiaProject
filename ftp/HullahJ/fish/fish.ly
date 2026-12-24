@@ -11,14 +11,13 @@
   instrument = "Voice and Piano"
   source = "New York: S. T. Gordon, 1856"
   style = "Song"
-  license = "Public Domain"
+  license = "CC0-1.0"
   enteredby = "Stan Sanderson"
   maintainer = "Stan Sanderson"
   maintainerEmail = "physinfoman@ameritech.net"
 
   mutopiapoet = "C. Kingsley (1819-1875)"
   mutopiadate = "1856"
-  mutopiastyle = "Song"
   mutopiasource = "New York: S. T. Gordon"
 
   footer = "Mutopia-2017/11/24-429"

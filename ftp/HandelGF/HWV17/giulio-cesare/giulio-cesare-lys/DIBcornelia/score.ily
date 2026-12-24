@@ -4,12 +4,12 @@
     \new InstrumentStaffGroup <<
       \instrStaff \markup { Tutti unisoni. } <<
         \keepWithTag #'up \global
-        \clef treble \includeNotes #"tutti" 
+        \clef treble \includeNotes #"tutti"
       >>
       \lyricStaff \markup "Cornelia." <<
         \keepWithTag #'() \global
-        \cornelia \includeNotes #"cornelia" 
-      >> \includeLyrics #"cornelia-lyrics" 
+        \cornelia \includeNotes #"cornelia"
+      >> \includeLyrics #"cornelia-lyrics"
     >>
     \instrStaff \markup "Bassi." <<
       \scoreInit
@@ -17,7 +17,6 @@
       \clef bass \includeNotes #"bassi"
     >>
   >>
-  \header { breakbefore = #(break-before?) }
   \layout { #(define tweak-key (*current-piece*)) }
   \midi { \tempo 4 = 128 }
 }

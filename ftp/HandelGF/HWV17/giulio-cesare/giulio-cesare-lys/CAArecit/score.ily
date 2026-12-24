@@ -15,13 +15,15 @@
   \header {
     act = "ATTO SECONDO"
     scene = "SCENA I."
-    scenedescr = \markup \center-align {
+    scenedescr = \markup \center-column {
       \line { Deliziosa selva di cedri con il monte Parnasso nel prospetto, }
       \line { quale contiene in se la reggia della Virtù. }
-      \line { \smallCaps Cleopatra, e \smallCaps Nireno. } }
-    breakbefore = #(break-before?)
+      \line { \smallCaps Cleopatra, e \smallCaps Nireno. }
+    }
   }
-  \layout { indent = \smallindent
-            #(define tweak-key (*current-piece*)) }
+  \layout {
+    indent = \smallindent
+    #(define tweak-key (*current-piece*))
+  }
   \midi {\tempo 4 = 120}
 }

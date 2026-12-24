@@ -1,4 +1,4 @@
-\version "2.12.3"
+\version "2.26.0"
 \include "winter1.ly"
 \include "winter1a.ly"
 \include "winter1b.ly"
@@ -22,49 +22,52 @@
 
 
 
-\score {<<
-	\set Score.skipBars = ##t
-	% doesn't change mark size?
-	%\override Score.RehearsalMark   #'font-size = #10
-% part=2violin
-	\context Staff = "violintwo" <<
-		\set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
-		\set Staff.midiInstrument = "violin"
-		\ViolinoSecondoWinterOne
-	>>
-% end
->>
+\score {
+  <<
+    \set Score.skipBars = ##t
+    % doesn't change mark size?
+    %\override Score.RehearsalMark.font-size = #10
+    % part=2violin
+    \context Staff = "violintwo" <<
+      \set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
+      \set Staff.midiInstrument = "violin"
+      \ViolinoSecondoWinterOne
+    >>
+    % end
+  >>
   \layout {
   }
-	\header { piece = "Allegro non Molto" }
+  \header { piece = "Allegro non Molto" }
 }
 
-\score {<<
-	\set Score.skipBars = ##t
-% part=2violin
-	\context Staff = violintwo<<
-		\set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
-		\set Staff.midiInstrument = "violin"
-		\ViolinoSecondoWinterTwo
-	>>
-% end
->>
+\score {
+  <<
+    \set Score.skipBars = ##t
+    % part=2violin
+    \context Staff = violintwo<<
+      \set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
+      \set Staff.midiInstrument = "violin"
+      \ViolinoSecondoWinterTwo
+    >>
+    % end
+  >>
   \layout {
   }
-	\header { piece = "Largo" }
+  \header { piece = "Largo" }
 }
 
-\score {<<
-	\set Score.skipBars = ##t
-% part=2violin
-	\context Staff = "violintwo" <<
-		\set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
-		\set Staff.midiInstrument = "violin"
-		\ViolinoSecondoWinterThree
-	>>
-% end
->>
+\score {
+  <<
+    \set Score.skipBars = ##t
+    % part=2violin
+    \context Staff = "violintwo" <<
+      \set Staff.instrumentName = \markup { \column { "Violino" "Secondo" } }
+      \set Staff.midiInstrument = "violin"
+      \ViolinoSecondoWinterThree
+    >>
+    % end
+  >>
   \layout {
   }
-	\header { piece = "Allegro" }
+  \header { piece = "Allegro" }
 }

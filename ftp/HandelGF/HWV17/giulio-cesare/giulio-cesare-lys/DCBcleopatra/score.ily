@@ -14,12 +14,10 @@
         }
       >>
       \new Staff \with {
-        \remove "Axis_group_engraver"
-        \consists "Hara_kiri_engraver"
-        \override Beam #'auto-knee-gap = #'()
-        \override VerticalAxisGroup #'remove-empty = ##t
+        \override Beam.auto-knee-gap = #'()
+        \override VerticalAxisGroup.remove-empty = ##t
       } <<
-        \set Staff . instrument = \markup \instrument-name "Violino II."
+        \set Staff.instrumentName = \markup \instrument-name "Violino II."
         \keepWithTag #'() \global
         \clef treble
         \includeNotes #"violino2-1"
@@ -27,28 +25,28 @@
       \lyricStaff \markup Cleopatra. <<
         \keepWithTag #'() \global
         {
-          \cleopatra \includeNotes #"cleopatra-1" 
-          \cleopatra \includeNotes #"cleopatra-2" 
+          \cleopatra \includeNotes #"cleopatra-1"
+          \cleopatra \includeNotes #"cleopatra-2"
         }
-      >> { 
+      >> {
         \includeLyrics #"cleopatra-lyrics-1"
-        \includeLyrics #"cleopatra-lyrics-2" 
+        \includeLyrics #"cleopatra-lyrics-2"
       }
     >>
     \new InstrumentStaffGroup <<
       \new Staff \with {
-        \remove "Axis_group_engraver"
-        \consists "Hara_kiri_engraver"
-        \override Beam #'auto-knee-gap = #'()
-        \override VerticalAxisGroup #'remove-empty = ##t
+        \override Beam.auto-knee-gap = #'()
+        \override VerticalAxisGroup.remove-empty = ##t
       } <<
         \keepWithTag #'() \global
         \clef bass
-        \override Score.VerticalAxisGroup #'remove-first = ##t
-        { 
-          s4.*47 
-          << s1^\markup "Violoncello."
-             \includeNotes #"cello-2" >>
+        \override Score.VerticalAxisGroup.remove-first = ##t
+        {
+          s4.*47
+          <<
+            s1^\markup "Violoncello."
+            \includeNotes #"cello-2"
+          >>
         }
       >>
       \instrStaff \markup "Bassi." <<
@@ -66,7 +64,6 @@
       >>
     >>
   >>
-  \header { breakbefore = #(break-before?) }
   \layout { #(define tweak-key (*current-piece*)) }
   \midi { \tempo 4 = 54 }
 }

@@ -7,15 +7,13 @@
   instrument = "Clarinetti (A)"
 }
 
-basedir = "../"
-mvmt = "mvmt1"
-\include #(string-append basedir mvmt "/clarinettiA.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt1/clarinettiA.ily"
+\include "../mvmt1/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt1/header.ily"
   \score {
-  \context Staff = "clarinetti"
+    \context Staff = "clarinetti"
     <<
       \barlines
       \theClarinets
@@ -23,17 +21,16 @@ mvmt = "mvmt1"
   }
 }
 
-mvmt = "mvmt2"
-\include #(string-append basedir mvmt "/clarinettiB.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt2/clarinettiB.ily"
+\include "../mvmt2/global.ily"
 
 \bookpart {
   \header {
     instrument = \markup { "Clarinetti (B" \flat ")" }
   }
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt2/header.ily"
   \score {
-  \context Staff = "clarinetti"
+    \context Staff = "clarinetti"
     <<
       \barlines
       \theClarinets
@@ -41,18 +38,16 @@ mvmt = "mvmt2"
   }
 }
 
-mvmt = "mvmt3"
-\include #(string-append basedir mvmt "/clarinettiA.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt3/clarinettiA.ily"
+\include "../mvmt3/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt3/header.ily"
   \score {
-  \context Staff = "clarinetti"
+    \context Staff = "clarinetti"
     <<
       \barlines
       \theClarinets
     >>
   }
 }
-

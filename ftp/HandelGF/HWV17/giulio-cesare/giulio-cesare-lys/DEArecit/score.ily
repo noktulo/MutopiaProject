@@ -16,13 +16,14 @@
   >>
   \header {
     scene = "SCENA V."
-    scenedescr = \markup { 
-      \smallCaps { Giulio Cesare,} che raspisce il sigillo a 
+    scenedescr = \markup {
+      \smallCaps { Giulio Cesare,} che raspisce il sigillo a
       \smallCaps Sesto, e \smallCaps Curio, e \smallCaps Nireno.
     }
-    breakbefore = #(break-before?) 
   }
-  \layout { indent = \noindent
-            #(define tweak-key (*current-piece*)) }
+  \layout {
+    indent = \noindent
+    #(define tweak-key (*current-piece*))
+  }
   \midi { \tempo 4 = 120 }
 }

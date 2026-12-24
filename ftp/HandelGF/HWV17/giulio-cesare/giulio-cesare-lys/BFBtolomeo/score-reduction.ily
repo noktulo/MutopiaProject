@@ -5,14 +5,14 @@ global = \includeNotes #"global"
   <<
     \lyricStaff \markup "Tolomeo." <<
       \keepWithTag #'(tolomeo partUp) \global
-      \tolomeo \includeNotes #"tolomeo" 
+      \tolomeo \includeNotes #"tolomeo"
     >> \includeLyrics #"tolomeo-lyrics"
     \new PianoStaff <<
       \new Staff <<
         \keepWithTag #'() \global
         \clef treble
         \set Staff.printPartCombineTexts = ##f
-        \partcombine \includeNotes #"violino1" \includeNotes #"violino2"
+        \partCombine \includeNotes #"violino1" \includeNotes #"violino2"
       >>
       \new Staff <<
         \keepWithTag #'partDown \global

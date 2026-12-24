@@ -5,16 +5,18 @@ bes' bes16 c' d' ees' |
 %%5
 f' bes' bes' bes' a'16. bes'32 |
 \grace {
-  \override Stem   #'stroke-style = #"grace"
-  \override Grace.Stem   #'stroke-style = #'() bes'16 
-  \revert Stem #'stroke-style }
- c''4 r8 |
+  \override Flag.stroke-style = #"grace"
+  \override Grace.Flag.stroke-style = #'() bes'16
+  \revert Flag.stroke-style
+}
+c''4 r8 |
 f''16 _\p d'' c'' bes' a' bes' |
 \grace {
-  \override Stem   #'stroke-style = #"grace"
-  \override Grace.Stem   #'stroke-style = #'() bes'16 
-  \revert Stem #'stroke-style }
- c''4. |
+  \override Flag.stroke-style = #"grace"
+  \override Grace.Flag.stroke-style = #'() bes'16
+  \revert Flag.stroke-style
+}
+c''4. |
 f'' _\f |
 %%10
 bes'8 bes r |
@@ -74,10 +76,11 @@ f' bes' bes' bes' a' bes' |
 c''4 r8 |
 f''16 _\p d'' c'' bes' a' bes' |
 \grace {
-  \override Stem   #'stroke-style = #"grace"
-  \override Grace.Stem   #'stroke-style = #'() bes'16 
-  \revert Stem #'stroke-style }
- c''4 r8 |
+  \override Flag.stroke-style = #"grace"
+  \override Grace.Flag.stroke-style = #'() bes'16
+  \revert Flag.stroke-style
+}
+c''4 r8 |
 f''4. _\f |
 bes'8 bes r |
 %%60
@@ -137,4 +140,3 @@ f'' e'' d'' |
 %%105
 cis'' a' r |
 R4.*2 |
-

@@ -15,9 +15,10 @@
   \header {
     scene = "SCENA VIII."
     scenedescr = \markup { \smallCaps Curio con spada impugnata, e detti. }
-    breakbefore = #(break-before?)
   }
-  \layout { indent = \smallindent
-            #(define tweak-key (*current-piece*)) }
+  \layout {
+    indent = \smallindent
+    #(define tweak-key (*current-piece*))
+  }
   \midi {\tempo 4 = 120}
 }

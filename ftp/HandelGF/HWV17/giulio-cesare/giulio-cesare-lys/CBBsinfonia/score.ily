@@ -6,7 +6,7 @@
 }
 \score {
   \new StaffGroup <<
-    \instrStaff \markup \center-align { "Oboe, e" "Violino I." } <<
+    \instrStaff \markup \center-column { "Oboe, e" "Violino I." } <<
       \scoreInit
       \keepWithTag #'() \global
       \clef treble \includeNotes #"tutti"
@@ -19,7 +19,7 @@
       \keepWithTag #'() \global
       \clef alto \includeNotes #"viola"
     >>
-    
+
     \new GrandStaff <<
       \instrStaff \markup { "" \raise #-10 Harpe. } <<
         \keepWithTag #'() \global
@@ -46,10 +46,9 @@
       \includeNotes #"bassi2"
     >> \includeLyrics #"lyrics"
   >>
-  
+
   \header {
-    piece = \markup \bigger \bigger "SINFONIA."
-    breakbefore = #(break-before?)
+    piece = \markup \larger \larger "SINFONIA."
   }
   \layout { #(define tweak-key (*current-piece*)) }
   \midi { \tempo 4 = 60 }

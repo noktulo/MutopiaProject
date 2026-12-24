@@ -16,17 +16,17 @@
 
   \header {
     scene = "SCENA III."
-    scenedescr = \markup \center-align {
+    scenedescr = \markup \center-column {
       \line { \smallCaps Achilla con stuolo di Egizii }
-      \line { che partano aurei bacili, e detti. } }
-    breakbefore = #(break-before?)
+      \line { che partano aurei bacili, e detti. }
+    }
   }
   \layout {
     indent = \noindent
     #(define tweak-key (*current-piece*))
-    \context { 
+    \context {
       \Staff
-      \remove "Time_signature_engraver" 
+      \remove "Time_signature_engraver"
     }
   }
   \midi {\tempo 4 = 120}

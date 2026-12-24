@@ -10,7 +10,7 @@
   opus = "1826"
   source = ""
   style = "Song"
-  license = "Public Domain"
+  license = "CC0-1.0"
   enteredby = "Stan Sanderson"
   maintainer = "Stan Sanderson"
   maintainerEmail = "physinfoman@ameritech.net"
@@ -18,7 +18,6 @@
   mutopiaopus = " "
   mutopiapoet = "S. Woodworth"
   mutopiadate = "1826"
-  mutopiastyle = "Song"
   mutopiasource = "Not known"
 
   footer = "Mutopia-2017/11/24-436"

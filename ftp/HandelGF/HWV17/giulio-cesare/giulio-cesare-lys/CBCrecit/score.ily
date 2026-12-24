@@ -11,8 +11,9 @@
       \clef bass \includeNotes #"bassi"
     >>
   >>
-  \header { breakbefore = #(break-before?) }
-  \layout { indent = \noindent
-            #(define tweak-key (*current-piece*)) }
+  \layout {
+    indent = \noindent
+    #(define tweak-key (*current-piece*))
+  }
   \midi {\tempo 4 = 120}
 }

@@ -4,18 +4,16 @@
 \include "../header.ily"
 
 \header {
-    instrument = "Flauti II"
+  instrument = "Flauti II"
 }
 
-basedir = "../"
-mvmt = "mvmt1"
-\include #(string-append basedir mvmt "/flauti2.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt1/flauti2.ily"
+\include "../mvmt1/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt1/header.ily"
   \score {
-  \context Staff = "flauti2"
+    \context Staff = "flauti2"
     <<
       \barlines
       \theFlutessecond
@@ -23,18 +21,16 @@ mvmt = "mvmt1"
   }
 }
 
-mvmt = "mvmt3"
-\include #(string-append basedir mvmt "/flauti2.ily")
-\include #(string-append basedir mvmt "/global.ily")
+\include "../mvmt3/flauti2.ily"
+\include "../mvmt3/global.ily"
 
 \bookpart {
-  \include #(string-append basedir mvmt "/header.ily")
+  \include "../mvmt3/header.ily"
   \score {
-  \context Staff = "flauti2"
+    \context Staff = "flauti2"
     <<
       \barlines
       \theFlutessecond
     >>
   }
 }
-

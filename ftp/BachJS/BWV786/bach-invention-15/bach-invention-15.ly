@@ -2,22 +2,20 @@
   enteredby = "Allen Garvin"
   maintainer = "Allen Garvin"
   maintainerEmail = "AGarvin@tribalddb.com"
-  copyright = "Public Domain"
+  license = "CC0-1.0"
   filename = "bach-invention-15.ly"
   title = "Invention 15"
   opus = "BWV 786"
   composer = "Johann Sebastian Bach (1685-1750)"
   style = "Baroque"
   source = "Bach-Gesellschaft"
-  lastupdated = "2005/12/25"
+  lastupdated = "2005-12-25"
 
   mutopiainstrument = "Harpsichord, Piano"
-  mutopiatitle =      "Invention 15"
   mutopiacomposer =   "BachJS"
-  mutopiaopus =       "BWV 786"
 
- footer = "Mutopia-2008/08/23-68"
- tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+  footer = "Mutopia-2008/08/23-68"
+  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
 }
 
 \version "2.11.46"
@@ -81,7 +79,7 @@ voicetwo =  \relative c {
 }
 
 \score {
-   \context GrandStaff <<
+  \context GrandStaff <<
     \context Staff = "one" <<
       \voiceone
     >>
@@ -91,13 +89,13 @@ voicetwo =  \relative c {
   >>
 
   \layout{ }
-  
+
   \midi {
     \context {
       \Score
       tempoWholesPerMinute = #(ly:make-moment 105 4)
-      }
     }
+  }
 
 
 }
@@ -110,4 +108,3 @@ voiceone, bar 13: 8th 16th, c => cis
 voicetwo, bar 12: d,8[ d'16 e] ...  => d,8[ d'16 cis] ...
 voiceone, bar 13: a[\prall g] e[ g] => a[\prall g] e'[ g,]
 %}
-

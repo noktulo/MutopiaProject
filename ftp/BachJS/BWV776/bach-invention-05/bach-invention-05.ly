@@ -2,22 +2,20 @@
   enteredby = "Allen Garvin"
   maintainer = "Allen Garvin"
   maintainerEmail = "AGarvin@tribalddb.com"
-  copyright = "Public Domain"
+  license = "CC0-1.0"
   filename = "bach-invention-05.ly"
   title = "Invention 5"
   opus = "BWV 776"
   composer = "Johann Sebastian Bach (1685-1750)"
   style = "Baroque"
   source = "Bach-Gesellschaft"
-  lastupdated = "2005/12/25"
+  lastupdated = "2005-12-25"
 
   mutopiainstrument = "Harpsichord, Piano"
-  mutopiatitle =      "Invention 5"
   mutopiacomposer =   "BachJS"
-  mutopiaopus =       "BWV 776"
- 
- footer = "Mutopia-2008/06/15-55"
- tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
+
+  footer = "Mutopia-2008/06/15-55"
+  tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-align { \small \line { Sheet music from \with-url #"http://www.MutopiaProject.org" \line { \teeny www. \hspace #-1.0 MutopiaProject \hspace #-1.0 \teeny .org \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url #"http://www.LilyPond.org" \line { \teeny www. \hspace #-1.0 LilyPond \hspace #-1.0 \teeny .org } by \maintainer \hspace #-1.0 . \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details see: \hspace #-0.5 \with-url #"http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } }
 }
 
 \version "2.11.46"
@@ -63,13 +61,13 @@ voiceone =  \relative c' {
   ees[ f' ees\prall des]  c16[ des ees des]  c8[ bes] |            % bar 30
   aes[ c ees aes] ~  aes16[ f g aes]  bes8[ aes] |                 % bar 31
   \grace {
-     \override Stem   #'stroke-style = #"grace"
-     \override Stem   #'stroke-style = #'()
-     \set tupletNumberFormatFunction = #'()
-     \override TupletBracket #'bracket-visibility = ##f
-     aes
-     \revert Stem #'stroke-style
-     \revert Stem #'stroke-style
+    \override Stem   #'stroke-style = #"grace"
+    \override Stem   #'stroke-style = #'()
+    \set tupletNumberFormatFunction = #'()
+    \override TupletBracket #'bracket-visibility = ##f
+    aes
+    \revert Stem #'stroke-style
+    \revert Stem #'stroke-style
   }
 
   g8.[ \times 2/3 { f32 ees f] }
@@ -97,7 +95,7 @@ voicetwo =  \relative c {
   ees8[ aes g\prall f]  e16[ f g f]  e8[ d] |
   c[ e g bes] ~  bes16[ g aes bes]  c8[ bes] |
   aes16[ bes aes g]  aes[ bes g aes]  f[ f' ees f]  des[ ees c des] |
-  bes[ des c bes]  bes[ c aes bes]  g[ f' e d]  e[ f d e] |
+  bes[ des c des]  bes[ c aes bes]  g[ f' e d]  e[ f d e] |
   f,[ f' ees! des!]  ees[ f des ees]  c[ f ees des]  c[ des bes c] |
   a[ des c bes]  a[ bes g a]  c,[ bes'  a g]  a[ bes g a] |
   bes8[ bes,16 a]  bes8[ c] des4\mordent ees |
@@ -116,7 +114,7 @@ voicetwo =  \relative c {
 }
 
 \score {
-   \context GrandStaff <<
+  \context GrandStaff <<
     \context Staff = "one" <<
       \voiceone
     >>
@@ -126,13 +124,13 @@ voicetwo =  \relative c {
   >>
 
   \layout{ }
-  
+
   \midi {
     \context {
       \Score
       tempoWholesPerMinute = #(ly:make-moment 105 4)
-      }
     }
+  }
 
 
 }
@@ -148,4 +146,3 @@ voiceone, bar 32: f4\mordent => f4\downmordent
 voicetwo, bar 4: 1st 16th: ees => g
 midiInstrument none = "harpsichord"
 %}
-

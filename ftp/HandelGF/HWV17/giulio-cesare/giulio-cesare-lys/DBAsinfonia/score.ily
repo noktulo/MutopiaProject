@@ -5,7 +5,7 @@
       \keepWithTag #'up \global
       \clef treble \includeNotes #"oboe"
     >>
-    \new InnerStaffGroup <<
+    \new StaffGroup <<
       \instrStaff \markup Violini. <<
         \keepWithTag #'() \global
         \clef treble \includeNotes #"violini"
@@ -23,15 +23,18 @@
   >>
   \header {
     scene = "SCENA II."
-    scenedescr = \markup \center-align {
+    scenedescr = \markup \center-column {
       \line { Al suono d'una bellica Sinfonia segue la battaglia trà soldati }
-      \line { di \smallCaps Cleopatra, e di \smallCaps Tolomeo, 
-              e questi ultimi hanno la vittoria; }
-      \line { finita la Sinfonia entra \smallCaps Tolomeo con
-              \smallCaps Cleopatra prigioniera. }
+      \line {
+        di \smallCaps Cleopatra, e di \smallCaps Tolomeo,
+        e questi ultimi hanno la vittoria;
+      }
+      \line {
+        finita la Sinfonia entra \smallCaps Tolomeo con
+        \smallCaps Cleopatra prigioniera.
+      }
     }
     piece = "SINFONIA"
-    breakbefore = #(break-before?) 
   }
   \layout { #(define tweak-key (*current-piece*)) }
   \midi { \tempo 4 = 128 }

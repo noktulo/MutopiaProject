@@ -2,7 +2,7 @@
 \score {
   \new OrchestraStaffGroup <<
     \new InstrumentStaffGroup <<
-      \new InnerStaffGroup <<
+      \new StaffGroup <<
         \instrStaff \markup "Tutti Violini." <<
           \keepWithTag #'up \global
           \clef treble \includeNotes #"violini"
@@ -13,13 +13,13 @@
         >>
       >>
       \instrStaff \markup "Oboe." <<
-        \keepWithTag #'() \global 
+        \keepWithTag #'() \global
         \clef treble \includeNotes #"oboe"
       >>
       \lyricStaff \markup "Cleopatra." <<
         \keepWithTag #'cleopatra \global
-        \cleopatra \includeNotes #"cleopatra" 
-      >> \includeLyrics #"cleopatra-lyrics" 
+        \cleopatra \includeNotes #"cleopatra"
+      >> \includeLyrics #"cleopatra-lyrics"
     >>
     \instrStaff \markup "Bassi." <<
       \scoreInit
@@ -27,11 +27,10 @@
       \clef bass \includeNotes #"bassi"
     >>
   >>
-  \header { breakbefore = #(break-before?) }
   \layout { #(define tweak-key (*current-piece*)) }
   \midi { \tempo 4 = 88 }
 }
 
 \markup \large \fill-line {
- "(Mentre Cleopatra vuol partire, vien ritenuta da Nireno.)"
+  "(Mentre Cleopatra vuol partire, vien ritenuta da Nireno.)"
 }
